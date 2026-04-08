@@ -31,7 +31,18 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Frontend-first slice defined: the plan identifies the primary user-facing flow,
+  screens/states, and the minimum backend needed to support that flow.
+- Figma alignment confirmed: linked design frames or exported references exist for
+  every new or materially changed screen, with deviations called out explicitly.
+- Exchange-first scope preserved: the feature supports listing, discovery, request,
+  handoff, or supporting trust/safety operations rather than generic ecommerce.
+- Responsive behavior defined: breakpoints, layout changes, and empty/loading/error
+  states are specified for the affected experience.
+- Trust and safety basics covered: relevant protections, moderation/reporting,
+  request integrity, and safe handoff expectations are specified.
+- Spec-gated execution preserved: unresolved ambiguities are closed or explicitly
+  justified before implementation begins.
 
 ## Project Structure
 
@@ -93,6 +104,9 @@ ios/ or android/
 
 **Structure Decision**: [Document the selected structure and reference the real
 directories captured above]
+
+**Frontend Delivery Priority**: [Describe the user-visible slice delivered first,
+the Figma references it follows, and the backend work intentionally deferred]
 
 ## Complexity Tracking
 

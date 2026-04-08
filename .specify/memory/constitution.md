@@ -1,50 +1,123 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: 0.0.0-template -> 1.0.0
+- Modified principles:
+  - Template Principle 1 -> I. Frontend-First Delivery
+  - Template Principle 2 -> II. Figma-Aligned Experience
+  - Template Principle 3 -> III. Exchange-First Product Scope
+  - Template Principle 4 -> IV. Responsive and Accessible by Default
+  - Template Principle 5 -> V. Trust, Safety, and Spec-Gated Execution
+- Added sections:
+  - Delivery Constraints
+  - Workflow and Quality Gates
+- Removed sections:
+  - None
+- Templates requiring updates:
+  - ✅ /home/devt/projects/qaweb/.specify/templates/plan-template.md
+  - ✅ /home/devt/projects/qaweb/.specify/templates/spec-template.md
+  - ✅ /home/devt/projects/qaweb/.specify/templates/tasks-template.md
+  - ✅ /home/devt/projects/qaweb/.specify/templates/checklist-template.md
+  - ✅ /home/devt/projects/qaweb/.specify/templates/agent-file-template.md
+  - ⚠ pending /home/devt/projects/qaweb/.opencode/command/speckit.constitution.md
+  - ⚠ pending /home/devt/projects/qaweb/.opencode/command/speckit.specify.md
+  - ⚠ pending /home/devt/projects/qaweb/.opencode/command/speckit.plan.md
+  - ⚠ pending /home/devt/projects/qaweb/.opencode/command/speckit.tasks.md
+  - ⚠ pending /home/devt/projects/qaweb/.opencode/command/speckit.clarify.md
+  - ⚠ pending /home/devt/projects/qaweb/.opencode/command/speckit.implement.md
+  - ⚠ pending /home/devt/projects/qaweb/.opencode/command/speckit.checklist.md
+- Follow-up TODOs:
+  - TODO(RATIFICATION_DATE): initial adoption date was not available in repo context or user input.
+-->
+
+# Bookflow Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Frontend-First Delivery
+Bookflow MUST deliver user-visible frontend slices before expanding backend breadth.
+Every plan, task list, and implementation increment MUST show the user journey,
+screen states, and frontend acceptance path first; backend work exists to enable the
+approved frontend slice, not to lead scope. If a feature spans frontend and backend,
+the MVP MUST be defined from the frontend user journey and mapped backward to the
+minimum supporting APIs, data, and operations.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Figma-Aligned Experience
+Approved Figma designs are the source of truth for visual structure, interaction
+hierarchy, and content priority. Specifications MUST reference the relevant Figma
+frames or exported design artifacts, define any intentional deviations, and reject
+implementation that introduces unapproved layout, spacing, state, or flow changes.
+Design fidelity is a release gate because Bookflow's frontend quality is a primary
+product differentiator.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Exchange-First Product Scope
+Bookflow MUST optimize for direct book exchange, not generic ecommerce. Core product
+scope MUST reinforce the exchange lifecycle of listing, discovery, request, and safe
+handoff. Features that primarily support buying new books, unrelated social features,
+or broad marketplace expansion are out of scope unless the constitution is amended.
+Backend models, copy, navigation, and success criteria MUST preserve this exchange-
+first domain boundary.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Responsive and Accessible by Default
+Every user-facing experience MUST be responsive across supported breakpoints and
+usable on mobile, tablet, and desktop without requiring a later retrofit phase.
+Specifications MUST define responsive behavior, empty/loading/error states, and core
+accessibility expectations for interactive elements. Layout decisions MUST preserve
+clarity, readability, and task completion across viewport changes because Bookflow's
+primary flows depend on frequent browsing, comparison, and request actions.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Trust, Safety, and Spec-Gated Execution
+Trust and safety basics are mandatory for any exchange flow. Specs and plans MUST
+cover identity/trust signals, request integrity, abuse reporting or blocking posture,
+and safe handoff expectations where relevant. No implementation work begins until a
+written spec exists, key ambiguities are clarified or explicitly deferred, and the
+plan passes constitution checks. This prevents unsafe exchange behavior and reduces
+misaligned delivery.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Delivery Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Frontend acceptance criteria MUST appear before backend implementation notes in
+  every feature spec and implementation plan.
+- Product language MUST describe members exchanging books directly; flows centered on
+  catalog sales, checkout, or inventory ownership outside exchange support are out of
+  scope by default.
+- Figma-derived design artifacts, exported measurements, or annotated references MUST
+  be linked or cited for each new or materially changed screen.
+- Responsive requirements MUST define the supported breakpoints, layout adjustments,
+  and component behavior for primary screens.
+- Trust and safety requirements MUST define the minimum protection relevant to scope,
+  such as moderated user input, exchange request visibility, reporting, blocking, or
+  safe meetup/mailing guidance.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Workflow and Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. `/speckit.specify` outputs MUST include prioritized user stories, Figma/design
+   references, responsive expectations, exchange-scope boundaries, and trust/safety
+   requirements where applicable.
+2. `/speckit.plan` MUST fail the Constitution Check if a feature lacks a frontend-
+   first slice, omits design references, expands beyond exchange-first scope without
+   explicit approval, or defers responsive/trust work without justification.
+3. `/speckit.tasks` MUST place design-validation and responsive-baseline work before
+   backend expansion, and MUST keep each user story independently testable.
+4. Reviews MUST verify visible UI fidelity, responsive behavior, and trust/safety
+   implications before calling work complete.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes conflicting local process guidance for Bookflow product
+delivery. Amendments require an explicit written update to this file, a summary of
+the impact on downstream templates or commands, and a semantic version update.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning policy:
+- MAJOR: Remove or materially redefine a core principle or governance rule.
+- MINOR: Add a principle, add a required section, or materially expand delivery
+  constraints or gates.
+- PATCH: Clarify wording, fix inconsistencies, or make non-semantic refinements.
+
+Compliance review expectations:
+- Every spec, plan, and task artifact MUST be checked against this constitution.
+- Any conflict with a MUST rule is a blocker until the artifact is corrected or this
+  constitution is amended.
+- Deferred constitutional inputs MUST be recorded explicitly in this file or in the
+  generated artifact that depends on them.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): initial adoption date unknown | **Last Amended**: 2026-04-10

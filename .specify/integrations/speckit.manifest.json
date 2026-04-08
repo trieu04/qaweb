@@ -1,7 +1,7 @@
 {
   "integration": "speckit",
   "version": "0.5.1.dev0",
-  "installed_at": "2026-04-08T08:55:03.714051+00:00",
+  "installed_at": "2026-04-10T11:07:46.576703+00:00",
   "files": {
     ".specify/scripts/bash/check-prerequisites.sh": "aff361639c504b95a2901493f5022788adc01a6792fd37f132de8f57782e4b80",
     ".specify/scripts/bash/update-agent-context.sh": "71ad33747bc039b9a6d5d92aab2cab3f51e56471a25eac27bf29b0120a67d3e5",

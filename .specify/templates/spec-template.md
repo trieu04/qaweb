@@ -65,6 +65,20 @@
 
 [Add more user stories as needed, each with an assigned priority]
 
+## Design Alignment *(mandatory for user-facing work)*
+
+### Figma References
+
+- **Primary design source**: [Link or reference to approved Figma frame/export]
+- **Screens covered by this spec**: [List the screens, states, or flows tied to the design]
+- **Approved deviations**: [Document any intentional deviation from Figma or remove if none]
+
+### Responsive Expectations
+
+- **Supported breakpoints**: [Desktop/tablet/mobile ranges or named breakpoints]
+- **Layout behavior**: [How the layout adapts per breakpoint]
+- **State coverage**: [Loading, empty, error, success, and disabled states required]
+
 ### Edge Cases
 
 <!--
@@ -84,11 +98,19 @@
 
 ### Functional Requirements
 
+- **FR-000**: The feature MUST preserve Bookflow's exchange-first product scope and
+  MUST NOT introduce purchase-first or generic ecommerce behavior unless explicitly approved.
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
 - **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+
+### Trust & Safety Requirements *(mandatory for exchange flows)*
+
+- **TS-001**: The spec MUST define the minimum trust or identity signals visible to users.
+- **TS-002**: The spec MUST define how unsafe, abusive, or invalid exchange activity is handled.
+- **TS-003**: The spec MUST define safe handoff expectations when the flow includes meetup or mailing coordination.
 
 *Example of marking unclear requirements:*
 
@@ -109,6 +131,7 @@
 
 ### Measurable Outcomes
 
+- **SC-000**: Users can complete the primary frontend journey defined in this spec using the approved Figma-aligned flow on supported breakpoints.
 - **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
@@ -123,6 +146,6 @@
 -->
 
 - [Assumption about target users, e.g., "Users have stable internet connectivity"]
-- [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
+- [Assumption about scope boundaries, e.g., "Exchange support is in scope; unrelated ecommerce flows are out of scope for v1"]
 - [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
 - [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
