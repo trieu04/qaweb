@@ -1,0 +1,111 @@
+# Quickstart: Bookflow UI Foundation
+
+## Goal
+
+Stand up the Bookflow frontend skeleton that matches the approved design exports in `docs/design` and supports the initial exchange-first user journey. Use each screen's PNG export together with its paired Figma CSS text export as the primary fidelity reference during implementation.
+
+## 1. Create the application structure
+
+```text
+frontend/
+├── src/
+│   ├── app/
+│   │   ├── App.tsx
+│   │   ├── main.tsx
+│   │   └── router.tsx
+│   ├── components/
+│   │   ├── ui/
+│   │   └── shared/
+│   ├── features/
+│   │   ├── exchange/
+│   │   ├── requests/
+│   │   ├── reviews/
+│   │   └── chat/
+│   ├── pages/
+│   │   ├── HomePage.tsx
+│   │   ├── ExchangePage.tsx
+│   │   ├── ExchangeDetailPage.tsx
+│   │   ├── RequestsPage.tsx
+│   │   └── ReviewsPage.tsx
+│   ├── lib/
+│   ├── styles/
+│   └── fixtures/
+└── tests/
+```
+
+## 2. Initialize the frontend stack
+
+- Create a Vite React application inside `frontend/`
+- Enable TypeScript
+- Add React Router for multi-screen navigation
+- Add Tailwind CSS and map design tokens for Bookflow colors, spacing, typography, and radii
+- Configure Tailwind v4 theme colors from `docs/design/Brand_color-css.txt` in the CSS theme layer inside `frontend/src/styles/index.css`
+- Add a fixture data layer for books, requests, reviews, and chat threads
+
+## 3. Build shared layout and primitives first
+
+Create these shared components before screen assembly:
+
+- `Header`
+- `Footer`
+- `Button`
+- `Input`
+- `Badge`
+- `Tabs`
+- `BookCard`
+- `RatingStars`
+- `Avatar`
+- `FloatingChatWidget`
+
+## 4. Implement screens in delivery order
+
+1. `/` from `docs/design/HOMEPAGE.*`
+2. `/exchange` from `docs/design/EXCHANGE.*`
+3. `/exchange/:listingId` from `docs/design/EXCHANGE DETAIL.*`
+4. `/requests` from `docs/design/REQUEST.*`
+5. `/reviews` from `docs/design/REVIEW.*`
+6. global floating chat widget from `docs/design/Floating Chat Widget Container.*`
+
+For every screen above:
+
+- compare the built UI against the PNG export for visual fidelity
+- use the paired `-css.txt` file for measurable spacing, sizing, color, typography, border radius, and shadow values
+- prefer matching the visible composition from the PNG when export details appear inconsistent
+
+## 5. Responsive verification checklist
+
+- Mobile: 320-479px
+- Large mobile: 480-767px
+- Tablet: 768-1023px
+- Desktop: 1024px+
+
+For each screen verify:
+
+- navigation remains usable
+- cards clamp safely
+- actions remain visible without horizontal overflow
+- filters convert to stacked or drawer layouts
+- chat widget becomes a mobile-friendly drawer/panel
+
+## 5.1 Accessibility interaction patterns
+
+- Navigation links, tabs, filters, cards, forms, and chat controls must always expose visible focus treatment on cream and white surfaces.
+- Status communication must use text labels (`Đang chờ`, `Đã chấp nhận`, `Từ chối`, etc.) in addition to color.
+- Filter and tab controls should use semantic buttons with clear accessible names and `aria-selected` when active.
+- Cards that trigger navigation should keep one primary action target instead of nested competing click zones.
+- Form inputs require visible labels or equivalent accessible names; helper copy should reinforce trust/safety expectations where relevant.
+- Chat controls must preserve readable labels for expand/collapse/send states and keep the safe handoff reminder visible in text.
+
+## 6. Data strategy for the first slice
+
+- Use fixtures in `frontend/src/fixtures`
+- Keep route-level pages dumb; move reusable view logic into `features/*`
+- Add API adapters later without rewriting the presentational layer
+
+## 7. Definition of ready before implementation
+
+- spec, plan, research, data model, and UI contract are present
+- screen-to-route ownership is explicit
+- trust/safety placements are defined
+- responsive states are documented
+- each page has a recorded PNG reference and matching CSS export reference

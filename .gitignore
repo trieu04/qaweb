@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+coverage/
+*.log
+*.tsbuildinfo
+.env*
+
+# editor/system
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# local workspace
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/coverage/

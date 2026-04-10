@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-background: #fffefc;
+  --color-brand-cream: #f5ebdd;
+  --color-brand-card: #fffdf8;
+  --color-brand-primary: #d17a22;
+  --color-brand-primary-muted: #8b5e3c;
+  --color-brand-secondary: #3f6f5a;
+  --color-brand-ink: #313131;
+  --color-brand-ink-muted: #5f5a56;
+  --color-brand-border: #e7d9c6;
+  --color-status-success: #2f7a58;
+  --color-status-warning: #b7791f;
+  --color-status-danger: #c05656;
+  --color-status-info: #476582;
+  --font-sans: "Poppins", "Segoe UI", sans-serif;
+  --shadow-bookflow-soft: 0 18px 45px rgba(89, 63, 31, 0.08);
+  --shadow-bookflow-card: 0 10px 30px rgba(89, 63, 31, 0.12);
+}
+
+:root {
+  color: var(--color-brand-ink);
+  background: var(--color-brand-background);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(209, 122, 34, 0.14), transparent 30%),
+    linear-gradient(180deg, #fffefc 0%, #fff8f0 100%);
+  color: var(--color-brand-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page-shell {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 5rem);
+}
+
+.surface-card {
+  border: 1px solid var(--color-brand-border);
+  border-radius: 16px;
+  background: var(--color-brand-card);
+  box-shadow: var(--shadow-bookflow-card);
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid rgba(209, 122, 34, 0.35);
+  outline-offset: 2px;
+}
