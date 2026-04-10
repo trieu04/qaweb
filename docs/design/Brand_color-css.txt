@@ -1,0 +1,311 @@
+/* Brand_color */
+
+box-sizing: border-box;
+
+position: relative;
+width: 359px;
+height: 413px;
+
+background: #FFFFFF;
+border: 1px solid rgba(0, 0, 0, 0.1);
+border-radius: 2px;
+
+
+/* Frame 11 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+position: relative;
+width: 133px;
+height: 50px;
+left: 13px;
+top: 24px;
+
+
+
+/* Rectangle 1 */
+
+width: 50px;
+height: 50px;
+
+background: #F5EBDD;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Background */
+
+width: 67px;
+height: 13px;
+
+font-family: 'Kasnova Demo';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 13px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 12 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+position: relative;
+width: 93px;
+height: 50px;
+left: 13px;
+top: 85px;
+
+
+
+/* Rectangle 2 */
+
+width: 50px;
+height: 50px;
+
+background: #FFFDF8;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Card */
+
+width: 27px;
+height: 13px;
+
+font-family: 'Kasnova Demo';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 13px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 13 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+position: relative;
+width: 110px;
+height: 50px;
+left: 13px;
+top: 146px;
+
+
+
+/* Rectangle 3 */
+
+width: 50px;
+height: 50px;
+
+background: #3F6F5A;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Nav Bar */
+
+width: 44px;
+height: 13px;
+
+font-family: 'Kasnova Demo';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 13px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 14 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+position: relative;
+width: 104px;
+height: 50px;
+left: 13px;
+top: 207px;
+
+
+
+/* Rectangle 3 */
+
+width: 50px;
+height: 50px;
+
+background: #D17A22;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Button */
+
+width: 38px;
+height: 13px;
+
+font-family: 'Kasnova Demo';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 13px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 15 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+position: relative;
+width: 129px;
+height: 50px;
+left: 13px;
+top: 268px;
+
+
+
+/* Rectangle 3 */
+
+width: 50px;
+height: 50px;
+
+background: #8B5E3C;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Sub-Button */
+
+width: 63px;
+height: 13px;
+
+font-family: 'Kasnova Demo';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 13px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Frame 16 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+position: relative;
+width: 89px;
+height: 50px;
+left: 13px;
+top: 335px;
+
+
+
+/* Rectangle 3 */
+
+width: 50px;
+height: 50px;
+
+background: #3F6F5A;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Link */
+
+width: 23px;
+height: 13px;
+
+font-family: 'Kasnova Demo';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 13px;
+
+color: #000000;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
