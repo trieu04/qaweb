@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ReviewCard } from "@/components/shared/ReviewCard";
@@ -17,6 +18,8 @@ interface ReviewsFeedProps {
 }
 
 export function ReviewsFeed({ items, trendingBooks, actionsDisabled = false, onResetFilters }: ReviewsFeedProps) {
+  const [moderationAction, setModerationAction] = useState<"report" | "block" | null>(null);
+
   if (items.length === 0) {
     return (
       <EmptyState
@@ -35,8 +38,19 @@ export function ReviewsFeed({ items, trendingBooks, actionsDisabled = false, onR
           <h2 className="text-[1.9rem] font-semibold text-brand-secondary">Bảng tin đánh giá</h2>
           <p className="mt-2 text-brand-ink-muted">Khám phá những ghi chú chân thật từ cộng đồng trước khi quyết định trao đổi.</p>
         </div>
-        <Button className="orange-button-shadow rounded-full px-7" disabled={actionsDisabled}>+ Viết đánh giá</Button>
+        <div className="flex flex-wrap gap-3">
+          <Button className="orange-button-shadow rounded-full px-7" disabled={actionsDisabled}>+ Viết đánh giá</Button>
+          <Button disabled={actionsDisabled} onClick={() => setModerationAction("report")} variant="ghost">Báo cáo nội dung</Button>
+          <Button disabled={actionsDisabled} onClick={() => setModerationAction("block")} variant="subtle">Ẩn tác giả</Button>
+        </div>
       </div>
+      {moderationAction ? (
+        <div className="rounded-[20px] border border-[#eadfce] bg-[#fcfaf6] px-5 py-4 text-sm leading-7 text-brand-ink-muted">
+          {moderationAction === "report"
+            ? "Tính năng báo cáo review hiện đang ở dạng placeholder. Nếu nội dung khiến bạn không an tâm, hãy tránh tương tác thêm và tiếp tục dựa vào các review đã xác minh trong cộng đồng."
+            : "Tính năng ẩn tác giả sẽ được kết nối ở bước tích hợp sau. Tạm thời bạn có thể dùng bộ lọc hoặc bỏ qua bài viết này để giữ bảng tin phù hợp hơn."}
+        </div>
+      ) : null}
 
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="grid gap-6">

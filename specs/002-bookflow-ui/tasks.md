@@ -120,13 +120,13 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T038 [P] Refine mobile navigation, shared spacing, and cross-route visual consistency in `frontend/src/components/shared/Header.tsx`, `frontend/src/components/shared/PageLayout.tsx`, and `frontend/src/styles/index.css`
-- [ ] T039 [P] Add route-level lazy loading and resilient error boundaries in `frontend/src/app/router.tsx` and `frontend/src/app/App.tsx`
-- [ ] T040 Harden trust/safety affordances and placeholder report/block actions in `frontend/src/components/shared/TrustCard.tsx`, `frontend/src/features/requests/RequestsList.tsx`, `frontend/src/features/reviews/ReviewsFeed.tsx`, and `frontend/src/components/shared/FloatingChatWidget.tsx`
-- [ ] T040A Verify keyboard access, visible focus treatment, accessible naming, and non-color-only status communication across all primary routes and the floating chat widget in `specs/002-bookflow-ui/quickstart.md`
-- [ ] T040B [FR-009] Audit Vietnamese-first copy, labels, navigation text, status labels, and chat/request actions against approved designs in `frontend/src/pages`, `frontend/src/components/shared`, and `specs/002-bookflow-ui/quickstart.md`
-- [ ] T040C [TS-003] Add and verify safe handoff reminders in request and chat contexts in `frontend/src/features/requests/RequestsList.tsx`, `frontend/src/features/chat/ChatWidgetPanel.tsx`, and `specs/002-bookflow-ui/quickstart.md`
-- [ ] T041 Run the quickstart verification pass for all routes and update implementation notes in `specs/002-bookflow-ui/quickstart.md`
+- [X] T038 [P] Refine mobile navigation, shared spacing, and cross-route visual consistency in `frontend/src/components/shared/Header.tsx`, `frontend/src/components/shared/PageLayout.tsx`, and `frontend/src/styles/index.css`
+- [X] T039 [P] Add route-level lazy loading and resilient error boundaries in `frontend/src/app/router.tsx` and `frontend/src/app/App.tsx`
+- [X] T040 Harden trust/safety affordances and placeholder report/block actions in `frontend/src/components/shared/TrustCard.tsx`, `frontend/src/features/requests/RequestsList.tsx`, `frontend/src/features/reviews/ReviewsFeed.tsx`, and `frontend/src/components/shared/FloatingChatWidget.tsx`
+- [X] T040A Verify keyboard access, visible focus treatment, accessible naming, and non-color-only status communication across all primary routes and the floating chat widget in `specs/002-bookflow-ui/quickstart.md`
+- [X] T040B [FR-009] Audit Vietnamese-first copy, labels, navigation text, status labels, and chat/request actions against approved designs in `frontend/src/pages`, `frontend/src/components/shared`, and `specs/002-bookflow-ui/quickstart.md`
+- [X] T040C [TS-003] Add and verify safe handoff reminders in request and chat contexts in `frontend/src/features/requests/RequestsList.tsx`, `frontend/src/features/chat/ChatWidgetPanel.tsx`, and `specs/002-bookflow-ui/quickstart.md`
+- [X] T041 Run the quickstart verification pass for all routes and update implementation notes in `specs/002-bookflow-ui/quickstart.md`
 
 ---
 

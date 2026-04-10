@@ -36,7 +36,7 @@ export function BookCard({ listing, owner }: { listing: BookListing; owner: User
           >
             Yêu cầu trao đổi
           </Link>
-          <button aria-label={`Chia sẻ ${listing.title}`} className="grid h-12 w-12 place-items-center rounded-[18px] border border-[#ddd2c4] text-brand-secondary" type="button">
+          <button aria-label={`Chia sẻ ${listing.title}`} className="focus-ring grid h-12 w-12 place-items-center rounded-[18px] border border-[#ddd2c4] text-brand-secondary" type="button">
             <Share2 aria-hidden className="h-4.5 w-4.5" />
           </button>
         </div>

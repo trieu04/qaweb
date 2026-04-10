@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +13,8 @@ const badgeLabels = {
 } as const;
 
 export function TrustCard({ user }: { user: UserProfile }) {
+  const [safetyAction, setSafetyAction] = useState<"report" | "block" | null>(null);
+
   return (
     <Card className="flex flex-col gap-4 p-6">
       <div className="flex items-center gap-4">
@@ -32,9 +35,16 @@ export function TrustCard({ user }: { user: UserProfile }) {
       <div className="rounded-[16px] bg-brand-cream p-4 text-sm leading-6 text-brand-ink-muted">
         Đã hoàn tất <span className="font-semibold text-brand-ink">{user.completedExchangeCount} cuộc trao đổi</span>. Luôn xác nhận điểm hẹn công cộng và giờ gặp rõ ràng.
       </div>
+      {safetyAction ? (
+        <div className="rounded-[16px] border border-[#eadfce] bg-[#fcfaf6] p-4 text-sm leading-6 text-brand-ink-muted">
+          {safetyAction === "report"
+            ? "Chức năng báo cáo sẽ được kết nối trong bước tích hợp tiếp theo. Hiện tại Bookflow vẫn ưu tiên nhắc bạn lưu lại bằng chứng và xác nhận điểm hẹn an toàn trước khi tiếp tục cuộc trao đổi."
+            : "Chức năng chặn hiện đang ở trạng thái mô phỏng. Nếu bạn cảm thấy không an tâm, hãy dừng liên hệ và chọn một đối tác khác trong danh sách đã xác minh."}
+        </div>
+      ) : null}
       <div className="flex flex-wrap gap-3">
-        <Button variant="ghost">Báo cáo</Button>
-        <Button variant="subtle">Chặn</Button>
+        <Button onClick={() => setSafetyAction("report")} variant="ghost">Báo cáo</Button>
+        <Button onClick={() => setSafetyAction("block")} variant="subtle">Chặn</Button>
       </div>
     </Card>
   );

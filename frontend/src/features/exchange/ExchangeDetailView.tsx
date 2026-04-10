@@ -35,7 +35,7 @@ export function ExchangeDetailView({ listing, owner, offeredBooks }: ExchangeDet
       />
 
       <button
-        className="flex items-center gap-2 text-sm font-semibold text-brand-secondary"
+        className="focus-ring flex items-center gap-2 rounded-full px-2 py-1 text-sm font-semibold text-brand-secondary"
         onClick={() => navigate(-1)}
         type="button"
       >

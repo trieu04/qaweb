@@ -182,6 +182,25 @@ During review, confirm:
 - the floating chat widget stays hidden on non-exchange-related routes and mounts safely inside routed content
 - the expanded chat panel preserves exchange context, safe-handoff reminder text, message alignment, and disabled/send-failed states clearly
 
+## 5.5 Phase 6 polish verification
+
+Use these files during the final polish verification pass:
+
+- Shared shell polish → `frontend/src/components/shared/Header.tsx`, `frontend/src/components/shared/PageLayout.tsx`, `frontend/src/styles/index.css`
+- Route resilience → `frontend/src/app/App.tsx`, `frontend/src/app/router.tsx`
+- Trust & moderation placeholders → `frontend/src/components/shared/TrustCard.tsx`, `frontend/src/features/requests/RequestsList.tsx`, `frontend/src/features/reviews/ReviewsFeed.tsx`, `frontend/src/components/shared/FloatingChatWidget.tsx`
+- Safe handoff reminder coverage → `frontend/src/features/requests/RequestsList.tsx`, `frontend/src/features/chat/ChatWidgetPanel.tsx`
+
+Manual verification checklist:
+
+- keyboard users can tab to the skip link, mobile menu, navigation links, route actions, and floating chat controls with a visible focus ring
+- mobile header menu opens, closes with Escape, and keeps contact/navigation content readable on narrow screens
+- route-level loading and error fallbacks appear cleanly while lazy-loaded pages resolve
+- placeholder report/block actions clearly communicate that moderation wiring is not yet connected, without pretending to complete an action
+- request and chat surfaces repeat safe public handoff reminders in visible text, not only color cues
+- Vietnamese-first labels remain consistent in navigation, footer, review/share actions, request actions, and chat controls
+- preview-state URLs from earlier phases still behave correctly after the shared shell and lazy-loading refinements
+
 ## 6. Data strategy for the first slice
 
 - Use fixtures in `frontend/src/fixtures`

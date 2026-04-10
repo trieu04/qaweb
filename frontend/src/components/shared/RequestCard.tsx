@@ -81,7 +81,7 @@ export function RequestCard({ request, requester, recipient, requestedBook, offe
           </div>
           <div className="mt-5 flex items-center justify-between text-sm text-brand-ink-muted">
             <p>Đổi thành công tại {request.locationLabel}</p>
-            <button className="flex items-center gap-2 font-semibold text-brand-secondary" type="button"><CheckCircle2 aria-hidden className="h-4 w-4" />Đánh giá trao đổi</button>
+            <button className="focus-ring flex items-center gap-2 rounded-full px-2 py-1 font-semibold text-brand-secondary" type="button"><CheckCircle2 aria-hidden className="h-4 w-4" />Đánh giá trao đổi</button>
           </div>
         </div>
       </Card>
@@ -115,7 +115,7 @@ export function RequestCard({ request, requester, recipient, requestedBook, offe
           </div>
           <div className="mt-5 flex items-center justify-between text-sm text-brand-ink-muted">
             <p>Dự kiến giao: 24 tháng 10</p>
-            <button className="flex items-center gap-2 font-semibold text-brand-secondary" type="button">Xem chi tiết <ArrowRight className="h-4 w-4" /></button>
+            <button className="focus-ring flex items-center gap-2 rounded-full px-2 py-1 font-semibold text-brand-secondary" type="button">Xem chi tiết <ArrowRight className="h-4 w-4" /></button>
           </div>
         </div>
       </Card>
@@ -185,7 +185,7 @@ export function RequestCard({ request, requester, recipient, requestedBook, offe
           </div>
         </div>
         <div className="mt-5 flex justify-end">
-          <button className="text-sm font-semibold text-brand-primary disabled:cursor-not-allowed disabled:opacity-45" disabled={actionsDisabled} type="button">Huỷ yêu cầu</button>
+          <button className="focus-ring rounded-full px-2 py-1 text-sm font-semibold text-brand-primary disabled:cursor-not-allowed disabled:opacity-45" disabled={actionsDisabled} type="button">Huỷ yêu cầu</button>
         </div>
       </Card>
     );

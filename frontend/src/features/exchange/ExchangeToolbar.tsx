@@ -17,7 +17,7 @@ export function ExchangeToolbar({ totalCount, visibleCount }: ExchangeToolbarPro
           <div className="relative aspect-[1.16] overflow-hidden rounded-[28px] placeholder-grid">
             <button
               aria-label="Xem video hướng dẫn trao đổi sách"
-              className="absolute left-1/2 top-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#f2e3ce] text-3xl text-brand-primary shadow-lg"
+              className="focus-ring absolute left-1/2 top-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#f2e3ce] text-3xl text-brand-primary shadow-lg"
               type="button"
             >
               <Play aria-hidden className="h-8 w-8 fill-current" />

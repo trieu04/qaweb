@@ -88,8 +88,8 @@ export function ChatWidgetPanel({
           </div>
         </div>
         <div className="flex items-center gap-4 text-xl text-brand-ink-muted">
-          <button aria-label="Thu gọn chat" onClick={onCollapse} type="button"><Minus className="h-5 w-5" /></button>
-          <button aria-label="Đóng chat" onClick={onClose} type="button"><X className="h-5 w-5" /></button>
+          <button aria-label="Thu gọn chat" className="focus-ring rounded-full p-1" onClick={onCollapse} type="button"><Minus className="h-5 w-5" /></button>
+          <button aria-label="Đóng chat" className="focus-ring rounded-full p-1" onClick={onClose} type="button"><X className="h-5 w-5" /></button>
         </div>
       </div>
 
@@ -132,7 +132,7 @@ export function ChatWidgetPanel({
                       {deliveryLabel(message)}
                     </p>
                     {message.deliveryState === "failed" ? (
-                      <button className="mt-2 text-[11px] font-semibold uppercase tracking-[0.08em] underline underline-offset-4" onClick={onRetryFailedMessage} type="button">
+                      <button className="focus-ring mt-2 rounded-sm text-[11px] font-semibold uppercase tracking-[0.08em] underline underline-offset-4" onClick={onRetryFailedMessage} type="button">
                         Thử gửi lại
                       </button>
                     ) : null}
@@ -150,7 +150,7 @@ export function ChatWidgetPanel({
           Luôn hẹn ở địa điểm công cộng, xác nhận lại thời gian rõ ràng và tránh chia sẻ thông tin nhạy cảm trong khung chat.
         </div>
         <div className="flex items-center gap-3 rounded-full border border-[#ece5d8] px-4 py-3">
-          <button aria-label="Đính kèm" className="text-brand-ink-muted" disabled={sendDisabled} type="button"><Paperclip className="h-4.5 w-4.5" /></button>
+          <button aria-label="Đính kèm" className="focus-ring text-brand-ink-muted" disabled={sendDisabled} type="button"><Paperclip className="h-4.5 w-4.5" /></button>
           <label className="sr-only" htmlFor="chat-draft">Nhập tin nhắn</label>
           <input
             className="min-w-0 flex-1 bg-transparent text-sm outline-none"
@@ -160,7 +160,7 @@ export function ChatWidgetPanel({
             placeholder="Nhập lời nhắn lịch sự, rõ ràng..."
             value={draftMessage}
           />
-          <button aria-label="Gửi tin nhắn" className="grid h-10 w-10 place-items-center rounded-full bg-[#a35b26] text-white disabled:opacity-40" disabled={sendDisabled || draftMessage.trim().length === 0} type="button"><SendHorizontal className="h-4.5 w-4.5" /></button>
+          <button aria-label="Gửi tin nhắn" className="focus-ring grid h-10 w-10 place-items-center rounded-full bg-[#a35b26] text-white disabled:opacity-40" disabled={sendDisabled || draftMessage.trim().length === 0} type="button"><SendHorizontal className="h-4.5 w-4.5" /></button>
         </div>
       </div>
     </Card>

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Button } from "@/components/ui/Button";
 import { RequestCard } from "@/components/shared/RequestCard";
 import type { BookListing, ExchangeRequest, UserProfile } from "@/lib/types";
 import type { RequestsStatusFilter, RequestsTab } from "./RequestsFilters";
@@ -20,6 +22,8 @@ interface RequestsListProps {
 }
 
 export function RequestsList({ items, activeStatus, activeTab, actionsDisabled = false, onResetFilters }: RequestsListProps) {
+  const [trustAction, setTrustAction] = useState<"report" | "block" | null>(null);
+
   if (items.length === 0) {
     return (
       <EmptyState
@@ -39,6 +43,23 @@ export function RequestsList({ items, activeStatus, activeTab, actionsDisabled =
 
   return (
     <div className="grid gap-6">
+      <div className="surface-card flex flex-col gap-4 rounded-[24px] p-5 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-secondary">Nhắc nhở trao đổi an toàn</p>
+          <p className="mt-2 text-sm leading-7 text-brand-ink-muted">Luôn chọn điểm hẹn công cộng, xác nhận lại thời gian rõ ràng và chỉ tiếp tục khi bạn cảm thấy an tâm với đối tác trao đổi.</p>
+        </div>
+        <div className="request-action-row flex flex-wrap gap-3">
+          <Button disabled={actionsDisabled} onClick={() => setTrustAction("report")} variant="ghost">Báo cáo tương tác</Button>
+          <Button disabled={actionsDisabled} onClick={() => setTrustAction("block")} variant="subtle">Ẩn đối tác này</Button>
+        </div>
+      </div>
+      {trustAction ? (
+        <div className="rounded-[20px] border border-[#eadfce] bg-[#fcfaf6] px-5 py-4 text-sm leading-7 text-brand-ink-muted">
+          {trustAction === "report"
+            ? "Báo cáo chi tiết sẽ được hoàn thiện trong bước tích hợp tiếp theo. Trước mắt, hãy lưu lại lời nhắn, không chuyển cọc ngoài nền tảng và ưu tiên địa điểm công cộng nếu cần tiếp tục trao đổi."
+            : "Tính năng chặn đang ở trạng thái mô phỏng. Bạn vẫn có thể dừng phản hồi, bỏ qua yêu cầu này và chọn một lời mời khác an toàn hơn."}
+        </div>
+      ) : null}
       {items.map(({ offeredBooks, recipient, request, requestedBook, requester }) => (
         <RequestCard
           actionsDisabled={actionsDisabled}

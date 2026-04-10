@@ -25,19 +25,19 @@ export function Footer() {
           </div>
         </div>
         <div className="space-y-4 text-sm text-white/90">
-          <p className="text-base font-semibold text-white">Product</p>
+          <p className="text-base font-semibold text-white">Sản phẩm</p>
           {[
-            "Autocapture",
-            "Data Governance",
-            "Virtual Events",
-            "Virtual Users",
-            "Behavioral Analytics",
-            "Connect"
+            "Khám phá sách",
+            "Hồ sơ thành viên",
+            "Yêu cầu trao đổi",
+            "Chat giao sách",
+            "Đánh giá cộng đồng",
+            "Trung tâm hỗ trợ"
           ].map((item) => <p key={item}>{item}</p>)}
         </div>
         <div className="space-y-4 text-sm text-white/90">
-          <p className="text-base font-semibold text-white">Explore</p>
-          {["Resources", "Blog", "Documents"].map((item) => <p key={item}>{item}</p>)}
+          <p className="text-base font-semibold text-white">Khám phá</p>
+          {["Tài nguyên", "Nhật ký cộng đồng", "Tài liệu an toàn"].map((item) => <p key={item}>{item}</p>)}
         </div>
       </div>
     </footer>

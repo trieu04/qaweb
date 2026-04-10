@@ -10,5 +10,5 @@ export const navItems = [
   { label: "Trang chủ", href: routes.home },
   { label: "Trao đổi sách", href: routes.exchange },
   { label: "Review sách", href: routes.reviews },
-  { label: "Yêu cầu đổi", href: routes.requests }
+  { label: "Yêu cầu trao đổi", href: routes.requests }
 ] as const;

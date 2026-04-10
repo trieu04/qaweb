@@ -11,7 +11,7 @@ export function ChatWidgetTrigger({ expanded, unreadCount, onToggle }: ChatWidge
     <button
       aria-expanded={expanded}
       aria-label={expanded ? "Thu gọn chat trao đổi" : "Mở chat trao đổi"}
-      className="orange-button-shadow flex items-center gap-3 rounded-full bg-brand-primary px-5 py-4 text-sm font-semibold text-white"
+      className="focus-ring orange-button-shadow flex items-center gap-3 rounded-full bg-brand-primary px-5 py-4 text-sm font-semibold text-white"
       onClick={onToggle}
       type="button"
     >
