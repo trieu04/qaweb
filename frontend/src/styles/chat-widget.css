@@ -1,0 +1,14 @@
+.chat-widget-panel {
+  border-radius: 16px;
+}
+
+@media (max-width: 767px) {
+  .chat-widget-panel {
+    width: min(100vw - 1rem, 100%);
+    max-height: calc(100vh - 7rem);
+  }
+
+  .chat-widget-feed {
+    max-height: 46vh;
+  }
+}

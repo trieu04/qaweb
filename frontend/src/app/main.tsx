@@ -5,6 +5,8 @@ import "@/styles/home.css";
 import "@/styles/exchange.css";
 import "@/styles/exchange-detail.css";
 import "@/styles/requests.css";
+import "@/styles/reviews.css";
+import "@/styles/chat-widget.css";
 import { App } from "./App";
 
 const root = document.getElementById("root");

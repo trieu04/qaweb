@@ -148,6 +148,40 @@ During review, confirm:
 - rejected, expired, and completed requests communicate non-actionable state clearly
 - request cards remain readable on mobile, with stacked book-pair content and vertically wrapping action buttons
 
+## 5.4 US3 reviews and chat fidelity verification
+
+Use these files during review/chat-route validation:
+
+- `/reviews` → `frontend/src/pages/ReviewsPage.tsx`
+- Review filters/search → `frontend/src/features/reviews/ReviewsFilters.tsx`
+- Review feed/sidebar → `frontend/src/features/reviews/ReviewsFeed.tsx`
+- Review cards → `frontend/src/components/shared/ReviewCard.tsx`
+- Chat panel → `frontend/src/features/chat/ChatWidgetPanel.tsx`
+- Chat trigger + widget shell → `frontend/src/features/chat/ChatWidgetTrigger.tsx` and `frontend/src/components/shared/FloatingChatWidget.tsx`
+- Responsive refinements → `frontend/src/styles/reviews.css` and `frontend/src/styles/chat-widget.css`
+
+Preview state URLs for local review:
+
+- `/reviews?state=loading`
+- `/reviews?state=empty`
+- `/reviews?state=error`
+- `/reviews?state=disabled-action`
+- `/reviews?filter=top-rated`
+- `/reviews?q=midnight`
+- `/exchange/listing-1?chat=expanded`
+- `/exchange/listing-1?chat=expanded&chatState=loading`
+- `/exchange/listing-1?chat=expanded&chatState=empty`
+- `/exchange/listing-1?chat=expanded&chatState=error`
+- `/exchange/listing-1?chat=expanded&chatState=send-disabled`
+- `/exchange/listing-1?chat=expanded&chatState=send-failed`
+
+During review, confirm:
+
+- review search and filter chips narrow the feed without breaking the trending sidebar layout
+- review cards keep rating, book reference, and share action readable on mobile
+- the floating chat widget stays hidden on non-exchange-related routes and mounts safely inside routed content
+- the expanded chat panel preserves exchange context, safe-handoff reminder text, message alignment, and disabled/send-failed states clearly
+
 ## 6. Data strategy for the first slice
 
 - Use fixtures in `frontend/src/fixtures`

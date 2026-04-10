@@ -1,12 +1,16 @@
-import { RouterProvider } from "react-router-dom";
+import { Outlet, RouterProvider } from "react-router-dom";
 import { FloatingChatWidget } from "@/components/shared/FloatingChatWidget";
 import { router } from "./router";
 
-export function App() {
+export function AppShell() {
   return (
     <>
-      <RouterProvider router={router} />
+      <Outlet />
       <FloatingChatWidget />
     </>
   );
+}
+
+export function App() {
+  return <RouterProvider router={router} />;
 }

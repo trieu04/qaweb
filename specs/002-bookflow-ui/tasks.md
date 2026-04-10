@@ -104,13 +104,13 @@
 
 ### Implementation for User Story 3
 
-- [ ] T031 [P] [US3] Implement review feed filters, search shell, and review-card layout from `docs/design/REVIEW.png` and `docs/design/REVIEW-css.txt` in `frontend/src/features/reviews/ReviewsFilters.tsx` and `frontend/src/features/reviews/ReviewsFeed.tsx`
-- [ ] T032 [US3] Assemble the reviews route in `frontend/src/pages/ReviewsPage.tsx`
-- [ ] T033 [P] [US3] Implement chat widget context bar, message feed, and composer from `docs/design/Floating Chat Widget Container.png` and `docs/design/Floating Chat Widget Container-css.txt` in `frontend/src/features/chat/ChatWidgetPanel.tsx`
-- [ ] T034 [US3] Implement chat trigger, unread state, expand/collapse logic, and route-safe mounting in `frontend/src/features/chat/ChatWidgetTrigger.tsx` and `frontend/src/components/shared/FloatingChatWidget.tsx`
-- [ ] T035 [US3] Add loading, empty, error, disabled-action, collapsed, expanded, and send-state handling for reviews and chat in `frontend/src/pages/ReviewsPage.tsx` and `frontend/src/components/shared/FloatingChatWidget.tsx`
-- [ ] T036 [US3] Add responsive behavior for reviews and the floating chat widget in `frontend/src/styles/reviews.css` and `frontend/src/styles/chat-widget.css`
-- [ ] T037 [US3] Validate PNG/CSS fidelity for the reviews and chat journey against `docs/design/REVIEW.*` and `docs/design/Floating Chat Widget Container.*` in `specs/002-bookflow-ui/quickstart.md`
+- [X] T031 [P] [US3] Implement review feed filters, search shell, and review-card layout from `docs/design/REVIEW.png` and `docs/design/REVIEW-css.txt` in `frontend/src/features/reviews/ReviewsFilters.tsx` and `frontend/src/features/reviews/ReviewsFeed.tsx`
+- [X] T032 [US3] Assemble the reviews route in `frontend/src/pages/ReviewsPage.tsx`
+- [X] T033 [P] [US3] Implement chat widget context bar, message feed, and composer from `docs/design/Floating Chat Widget Container.png` and `docs/design/Floating Chat Widget Container-css.txt` in `frontend/src/features/chat/ChatWidgetPanel.tsx`
+- [X] T034 [US3] Implement chat trigger, unread state, expand/collapse logic, and route-safe mounting in `frontend/src/features/chat/ChatWidgetTrigger.tsx` and `frontend/src/components/shared/FloatingChatWidget.tsx`
+- [X] T035 [US3] Add loading, empty, error, disabled-action, collapsed, expanded, and send-state handling for reviews and chat in `frontend/src/pages/ReviewsPage.tsx` and `frontend/src/components/shared/FloatingChatWidget.tsx`
+- [X] T036 [US3] Add responsive behavior for reviews and the floating chat widget in `frontend/src/styles/reviews.css` and `frontend/src/styles/chat-widget.css`
+- [X] T037 [US3] Validate PNG/CSS fidelity for the reviews and chat journey against `docs/design/REVIEW.*` and `docs/design/Floating Chat Widget Container.*` in `specs/002-bookflow-ui/quickstart.md`
 
 **Checkpoint**: All user stories should now be independently functional
 

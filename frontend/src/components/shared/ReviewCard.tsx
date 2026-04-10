@@ -1,12 +1,23 @@
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Heart, MessageCircle, Share2 } from "lucide-react";
 import { RatingStars } from "@/components/ui/RatingStars";
-import { formatRelativeHours } from "@/lib/utils";
+import { formatDateLabel } from "@/lib/utils";
 import type { BookListing, ReviewEntry, UserProfile } from "@/lib/types";
 
-export function ReviewCard({ review, reviewer, book }: { review: ReviewEntry; reviewer: UserProfile; book: BookListing }) {
+export function ReviewCard({
+  review,
+  reviewer,
+  book,
+  actionsDisabled = false
+}: {
+  review: ReviewEntry;
+  reviewer: UserProfile;
+  book: BookListing;
+  actionsDisabled?: boolean;
+}) {
   return (
     <Card className="bookflow-shadow-soft rounded-[28px] border-0 bg-white p-7 shadow-[0_12px_36px_rgba(49,49,49,0.08)]">
       <div className="flex items-start justify-between gap-4">
@@ -14,7 +25,7 @@ export function ReviewCard({ review, reviewer, book }: { review: ReviewEntry; re
           <Avatar name={reviewer.displayName} src={reviewer.avatarUrl} />
           <div className="space-y-1">
             <h2 className="text-lg font-semibold text-brand-ink">{reviewer.displayName}</h2>
-            <p className="text-sm text-brand-ink-muted">{formatRelativeHours(3)}</p>
+            <p className="text-sm text-brand-ink-muted">{formatDateLabel(review.createdAt)}</p>
           </div>
         </div>
         <RatingStars value={review.rating} />
@@ -33,10 +44,10 @@ export function ReviewCard({ review, reviewer, book }: { review: ReviewEntry; re
           </div>
         </div>
       </div>
-      <div className="mt-6 flex gap-6 text-sm text-brand-ink-muted">
+      <div className="mt-6 flex flex-wrap gap-4 text-sm text-brand-ink-muted">
         <span className="flex items-center gap-2"><Heart className="h-4 w-4" /> {review.likeCount}</span>
         <span className="flex items-center gap-2"><MessageCircle className="h-4 w-4" /> {review.commentCount}</span>
-        <span className="flex items-center gap-2"><Share2 className="h-4 w-4" /> Share</span>
+        <Button className="rounded-full px-4 py-2 text-sm" disabled={actionsDisabled} variant="ghost"><Share2 className="h-4 w-4" /> Chia sẻ</Button>
       </div>
     </Card>
   );
