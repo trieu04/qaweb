@@ -1,0 +1,16 @@
+@media (max-width: 1023px) {
+  .exchange-detail-page .surface-card {
+    border-radius: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .exchange-detail-page .surface-card,
+  .exchange-detail-page > section:first-of-type > div:first-child {
+    border-radius: 24px;
+  }
+
+  .exchange-detail-page h1 {
+    line-height: 1.05;
+  }
+}

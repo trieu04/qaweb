@@ -61,17 +61,17 @@
 
 ### Implementation for User Story 1
 
-- [ ] T015 [P] [US1] Implement homepage content sections from `docs/design/HOMEPAGE.png` and `docs/design/HOMEPAGE-css.txt` in `frontend/src/features/exchange/homeSections.tsx`
-- [ ] T016 [US1] Assemble the homepage route in `frontend/src/pages/HomePage.tsx`
-- [ ] T017 [P] [US1] Implement exchange browse filters, quick guide, and results toolbar from `docs/design/EXCHANGE.png` and `docs/design/EXCHANGE-css.txt` in `frontend/src/features/exchange/ExchangeFilters.tsx` and `frontend/src/features/exchange/ExchangeToolbar.tsx`
-- [ ] T018 [P] [US1] Implement the exchange listing grid and listing-card fidelity states in `frontend/src/features/exchange/ExchangeGrid.tsx`
-- [ ] T019 [US1] Assemble the exchange listing route in `frontend/src/pages/ExchangePage.tsx`
-- [ ] T020 [P] [US1] Implement exchange detail media, metadata, trust card, and request-entry panel from `docs/design/EXCHANGE DETAIL.png` and `docs/design/EXCHANGE DETAIL-css.txt` in `frontend/src/features/exchange/ExchangeDetailView.tsx`
-- [ ] T020A [US1] [TS-003] Add safe handoff guidance to the exchange detail request-entry context in `frontend/src/features/exchange/ExchangeDetailView.tsx`
-- [ ] T021 [US1] Assemble the exchange detail route in `frontend/src/pages/ExchangeDetailPage.tsx`
-- [ ] T022 [US1] Add loading, empty, unavailable, and error states for homepage, exchange listing, and exchange detail in `frontend/src/pages/HomePage.tsx`, `frontend/src/pages/ExchangePage.tsx`, and `frontend/src/pages/ExchangeDetailPage.tsx`
-- [ ] T023 [US1] Add responsive layout behavior for homepage, exchange listing, and exchange detail in `frontend/src/styles/home.css`, `frontend/src/styles/exchange.css`, and `frontend/src/styles/exchange-detail.css`
-- [ ] T024 [US1] Validate PNG/CSS fidelity for the US1 journey against `docs/design/HOMEPAGE.*`, `docs/design/EXCHANGE.*`, and `docs/design/EXCHANGE DETAIL.*` in `specs/002-bookflow-ui/quickstart.md`
+- [X] T015 [P] [US1] Implement homepage content sections from `docs/design/HOMEPAGE.png` and `docs/design/HOMEPAGE-css.txt` in `frontend/src/features/exchange/homeSections.tsx`
+- [X] T016 [US1] Assemble the homepage route in `frontend/src/pages/HomePage.tsx`
+- [X] T017 [P] [US1] Implement exchange browse filters, quick guide, and results toolbar from `docs/design/EXCHANGE.png` and `docs/design/EXCHANGE-css.txt` in `frontend/src/features/exchange/ExchangeFilters.tsx` and `frontend/src/features/exchange/ExchangeToolbar.tsx`
+- [X] T018 [P] [US1] Implement the exchange listing grid and listing-card fidelity states in `frontend/src/features/exchange/ExchangeGrid.tsx`
+- [X] T019 [US1] Assemble the exchange listing route in `frontend/src/pages/ExchangePage.tsx`
+- [X] T020 [P] [US1] Implement exchange detail media, metadata, trust card, and request-entry panel from `docs/design/EXCHANGE DETAIL.png` and `docs/design/EXCHANGE DETAIL-css.txt` in `frontend/src/features/exchange/ExchangeDetailView.tsx`
+- [X] T020A [US1] [TS-003] Add safe handoff guidance to the exchange detail request-entry context in `frontend/src/features/exchange/ExchangeDetailView.tsx`
+- [X] T021 [US1] Assemble the exchange detail route in `frontend/src/pages/ExchangeDetailPage.tsx`
+- [X] T022 [US1] Add loading, empty, unavailable, and error states for homepage, exchange listing, and exchange detail in `frontend/src/pages/HomePage.tsx`, `frontend/src/pages/ExchangePage.tsx`, and `frontend/src/pages/ExchangeDetailPage.tsx`
+- [X] T023 [US1] Add responsive layout behavior for homepage, exchange listing, and exchange detail in `frontend/src/styles/home.css`, `frontend/src/styles/exchange.css`, and `frontend/src/styles/exchange-detail.css`
+- [X] T024 [US1] Validate PNG/CSS fidelity for the US1 journey against `docs/design/HOMEPAGE.*`, `docs/design/EXCHANGE.*`, and `docs/design/EXCHANGE DETAIL.*` in `specs/002-bookflow-ui/quickstart.md`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 

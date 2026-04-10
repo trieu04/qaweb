@@ -96,6 +96,28 @@ For each screen verify:
 - Form inputs require visible labels or equivalent accessible names; helper copy should reinforce trust/safety expectations where relevant.
 - Chat controls must preserve readable labels for expand/collapse/send states and keep the safe handoff reminder visible in text.
 
+## 5.2 US1 fidelity and state verification
+
+Use the first-slice route files and feature modules below during desktop-to-mobile review:
+
+- `/` → `frontend/src/pages/HomePage.tsx` + `frontend/src/features/exchange/homeSections.tsx`
+- `/exchange` → `frontend/src/pages/ExchangePage.tsx` + `frontend/src/features/exchange/ExchangeFilters.tsx` + `frontend/src/features/exchange/ExchangeToolbar.tsx` + `frontend/src/features/exchange/ExchangeGrid.tsx`
+- `/exchange/:listingId` → `frontend/src/pages/ExchangeDetailPage.tsx` + `frontend/src/features/exchange/ExchangeDetailView.tsx`
+
+Responsive refinements for these routes now live in:
+
+- `frontend/src/styles/home.css`
+- `frontend/src/styles/exchange.css`
+- `frontend/src/styles/exchange-detail.css`
+
+For route-state verification, use preview query params during local review:
+
+- Homepage: `/?state=loading`, `/?state=empty`, `/?state=unavailable`, `/?state=error`
+- Exchange listing: `/exchange?state=loading`, `/exchange?state=empty`, `/exchange?state=unavailable`, `/exchange?state=error`
+- Exchange detail: `/exchange/listing-1?state=loading`, `/exchange/listing-1?state=unavailable`, `/exchange/listing-1?state=error`
+
+During detail-page review, confirm the request-entry panel keeps the safe-handoff guidance visible in text, prioritizes public meetup locations, and preserves the trust card next to the listing metadata.
+
 ## 6. Data strategy for the first slice
 
 - Use fixtures in `frontend/src/fixtures`

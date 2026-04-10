@@ -1,0 +1,28 @@
+.home-page {
+  --home-section-gap: clamp(4.5rem, 8vw, 6rem);
+  gap: var(--home-section-gap);
+}
+
+@media (max-width: 1023px) {
+  .home-page {
+    --home-section-gap: 4rem;
+  }
+
+  .home-page .surface-card {
+    border-radius: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-page {
+    --home-section-gap: 3rem;
+  }
+
+  .home-page .section-kicker {
+    letter-spacing: 0.06em;
+  }
+
+  .home-page .placeholder-grid {
+    min-height: 16rem;
+  }
+}
