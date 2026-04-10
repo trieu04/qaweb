@@ -4,6 +4,7 @@ import "@/styles/index.css";
 import "@/styles/home.css";
 import "@/styles/exchange.css";
 import "@/styles/exchange-detail.css";
+import "@/styles/requests.css";
 import { App } from "./App";
 
 const root = document.getElementById("root");

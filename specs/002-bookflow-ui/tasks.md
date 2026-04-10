@@ -85,12 +85,12 @@
 
 ### Implementation for User Story 2
 
-- [ ] T025 [P] [US2] Implement request tabs, filter chips, and request-list scaffolding from `docs/design/REQUEST.png` and `docs/design/REQUEST-css.txt` in `frontend/src/features/requests/RequestsFilters.tsx`
-- [ ] T026 [P] [US2] Implement request-card status variants and action clusters in `frontend/src/features/requests/RequestsList.tsx`
-- [ ] T027 [US2] Assemble the requests route in `frontend/src/pages/RequestsPage.tsx`
-- [ ] T028 [US2] Add loading, empty, status-specific, disabled-action, and error states for requests in `frontend/src/pages/RequestsPage.tsx`
-- [ ] T029 [US2] Add responsive behavior for requests filters, cards, and actions in `frontend/src/styles/requests.css`
-- [ ] T030 [US2] Validate PNG/CSS fidelity for the requests journey against `docs/design/REQUEST.*` in `specs/002-bookflow-ui/quickstart.md`
+- [X] T025 [P] [US2] Implement request tabs, filter chips, and request-list scaffolding from `docs/design/REQUEST.png` and `docs/design/REQUEST-css.txt` in `frontend/src/features/requests/RequestsFilters.tsx`
+- [X] T026 [P] [US2] Implement request-card status variants and action clusters in `frontend/src/features/requests/RequestsList.tsx`
+- [X] T027 [US2] Assemble the requests route in `frontend/src/pages/RequestsPage.tsx`
+- [X] T028 [US2] Add loading, empty, status-specific, disabled-action, and error states for requests in `frontend/src/pages/RequestsPage.tsx`
+- [X] T029 [US2] Add responsive behavior for requests filters, cards, and actions in `frontend/src/styles/requests.css`
+- [X] T030 [US2] Validate PNG/CSS fidelity for the requests journey against `docs/design/REQUEST.*` in `specs/002-bookflow-ui/quickstart.md`
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 

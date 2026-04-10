@@ -1,0 +1,38 @@
+.requests-page .surface-card {
+  border-radius: 28px;
+}
+
+@media (max-width: 1279px) {
+  .requests-page aside {
+    align-self: start;
+  }
+}
+
+@media (max-width: 1023px) {
+  .requests-page .request-status-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .requests-page .request-action-row {
+    justify-content: stretch;
+  }
+
+  .requests-page .request-action-row > * {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .requests-page .request-pair-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .requests-page .request-pair-grid > :nth-child(2) {
+    margin-inline: auto;
+  }
+
+  .requests-page .request-summary-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

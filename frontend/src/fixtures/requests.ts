@@ -45,5 +45,38 @@ export const requests: ExchangeRequest[] = [
     createdAt: "2026-04-01T09:00:00.000Z",
     updatedAt: "2026-04-01T12:00:00.000Z",
     locationLabel: "Lời mời đã bị từ chối"
+  },
+  {
+    id: "request-5",
+    requesterId: "user-3",
+    recipientId: "user-1",
+    requestedBookId: "listing-2",
+    offeredBookIds: ["listing-3"],
+    status: "expired",
+    createdAt: "2026-03-26T09:00:00.000Z",
+    updatedAt: "2026-03-29T09:00:00.000Z",
+    locationLabel: "Thư viện Tổng hợp Quận 1"
+  },
+  {
+    id: "request-6",
+    requesterId: "user-3",
+    recipientId: "user-1",
+    requestedBookId: "listing-2",
+    offeredBookIds: ["listing-6"],
+    status: "completed",
+    createdAt: "2026-03-20T08:30:00.000Z",
+    updatedAt: "2026-03-25T15:30:00.000Z",
+    locationLabel: "Nhà sách Hải An"
+  },
+  {
+    id: "request-7",
+    requesterId: "user-1",
+    recipientId: "user-2",
+    requestedBookId: "listing-5",
+    offeredBookIds: ["listing-4"],
+    status: "rejected",
+    createdAt: "2026-03-27T10:00:00.000Z",
+    updatedAt: "2026-03-28T11:30:00.000Z",
+    locationLabel: "Yêu cầu đã bị từ chối"
   }
 ];

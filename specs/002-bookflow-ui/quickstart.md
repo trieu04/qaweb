@@ -118,6 +118,36 @@ For route-state verification, use preview query params during local review:
 
 During detail-page review, confirm the request-entry panel keeps the safe-handoff guidance visible in text, prioritizes public meetup locations, and preserves the trust card next to the listing metadata.
 
+## 5.3 US2 requests fidelity and state verification
+
+Use these files during requests-route review:
+
+- `/requests` → `frontend/src/pages/RequestsPage.tsx`
+- Requests filters/tabs → `frontend/src/features/requests/RequestsFilters.tsx`
+- Requests list/status rendering → `frontend/src/features/requests/RequestsList.tsx`
+- Request card variants → `frontend/src/components/shared/RequestCard.tsx`
+- Responsive refinements → `frontend/src/styles/requests.css`
+
+Preview state URLs for local review:
+
+- `/requests?state=loading`
+- `/requests?state=empty`
+- `/requests?state=error`
+- `/requests?tab=incoming&status=pending`
+- `/requests?tab=incoming&status=accepted`
+- `/requests?tab=incoming&status=rejected`
+- `/requests?tab=incoming&status=expired`
+- `/requests?tab=incoming&status=completed`
+- `/requests?tab=outgoing&status=pending`
+
+During review, confirm:
+
+- incoming/outgoing tabs switch counts and card sets clearly
+- filter chips expose every request status with readable labels
+- pending incoming requests keep accept/reject actions visible
+- rejected, expired, and completed requests communicate non-actionable state clearly
+- request cards remain readable on mobile, with stacked book-pair content and vertically wrapping action buttons
+
 ## 6. Data strategy for the first slice
 
 - Use fixtures in `frontend/src/fixtures`
