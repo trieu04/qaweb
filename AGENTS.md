@@ -1,10 +1,12 @@
 # qaweb Development Guidelines
 
-Auto-generated from all feature plans. Last updated: 2026-04-10
+Auto-generated from all feature plans. Last updated: 2026-04-11
 
 ## Active Technologies
 - TypeScript 5.x, React 19, Vite 7.x + Vite, React Router, Tailwind CSS 4, class-variance-authority, clsx/tailwind-merge, local fixture data adapters (002-bookflow-ui)
 - N/A for the first UI slice; fixture JSON/TS modules in frontend until backend integration begins (002-bookflow-ui)
+- TypeScript 5.x on Node.js 24.x + Node.js HTTP service layer, relational database driver/query layer, request schema validation, background scheduler/worker, OpenAPI-style HTTP contracts (003-page-interactions)
+- Relational database for transactional domain state, audit events, idempotency records, and rate-limit counters (003-page-interactions)
 
 ## Project Structure
 
@@ -28,6 +30,7 @@ TypeScript 5.x, React 19, Vite 7.x: Follow standard conventions
 EXCHANGE-FIRST SCOPE, RESPONSIVE EXPECTATIONS, AND TRUST/SAFETY GATES]
 
 ## Recent Changes
+- 003-page-interactions: Added TypeScript 5.x on Node.js 24.x + Node.js HTTP service layer, relational database driver/query layer, request schema validation, background scheduler/worker, OpenAPI-style HTTP contracts
 - 002-bookflow-ui: Added TypeScript 5.x, React 19, Vite 7.x + Vite, React Router, Tailwind CSS 4, class-variance-authority, clsx/tailwind-merge, local fixture data adapters
 
 <!-- MANUAL ADDITIONS START -->
