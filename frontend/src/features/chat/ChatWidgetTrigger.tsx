@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, MessageSquare, MessageSquareText } from "lucide-react";
 
 interface ChatWidgetTriggerProps {
   expanded: boolean;
@@ -11,13 +11,13 @@ export function ChatWidgetTrigger({ expanded, unreadCount, onToggle }: ChatWidge
     <button
       aria-expanded={expanded}
       aria-label={expanded ? "Thu gọn chat trao đổi" : "Mở chat trao đổi"}
-      className="focus-ring orange-button-shadow flex items-center gap-3 rounded-full bg-brand-primary px-5 py-4 text-sm font-semibold text-white"
+      className="focus-ring orange-button-shadow flex items-center gap-3 rounded-full bg-[#944A00] px-4 py-4 text-sm font-semibold text-white"
       onClick={onToggle}
       type="button"
     >
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-white/20"><MessageCircle aria-hidden className="h-4.5 w-4.5" /></span>
-      Chat trao đổi
-      {unreadCount ? <span className="rounded-full bg-white px-2 py-1 text-xs text-brand-primary">{unreadCount}</span> : null}
+      <span className="grid h-9 w-9 place-items-center rounded-full cursor-pointer"><MessageSquareText aria-hidden className="" /></span>
+      
+      {/* {unreadCount ? <span className="rounded-full bg-white px-2 py-1 text-xs text-brand-primary">{unreadCount}</span> : null} */}
     </button>
   );
 }

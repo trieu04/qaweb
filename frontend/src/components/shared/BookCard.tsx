@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Share2, Star } from "lucide-react";
+import { MessageSquare, Share2, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { routes } from "@/lib/routes";
@@ -31,13 +31,14 @@ export function BookCard({ listing, owner }: { listing: BookListing; owner: User
         </div>
         <div className="mt-auto flex items-center gap-3">
           <Link
-            className={cn(buttonVariants({ variant: "primary", fullWidth: true }), "flex-1 rounded-[18px] py-3 text-center text-sm shadow-none")}
+            className={cn(buttonVariants({ variant: "primary", fullWidth: true }), "flex-1 rounded-[18px] py-3 text-center text-sm shadow-none px-0 ")}
             to={routes.exchangeDetail(listing.id)}
           >
-            Yêu cầu trao đổi
+            <span className="text-white">Yêu cầu trao đổi</span>
+            
           </Link>
-          <button aria-label={`Chia sẻ ${listing.title}`} className="focus-ring grid h-12 w-12 place-items-center rounded-[18px] border border-[#ddd2c4] text-brand-secondary" type="button">
-            <Share2 aria-hidden className="h-4.5 w-4.5" />
+          <button aria-label={`Chia sẻ ${listing.title}`} className="focus-ring grid h-11 w-11 place-items-center rounded-[18px] border border-[#ddd2c4] text-brand-secondary" type="button">
+            <MessageSquare aria-hidden className="h-4.5 w-4.5" />
           </button>
         </div>
       </div>

@@ -92,7 +92,7 @@ function FilterContent({
       <div>
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-brand-secondary">Ngôn ngữ</p>
         <div className="flex items-center justify-between rounded-full border border-[#ddd2c4] px-4 py-3 text-sm text-brand-ink-muted">
-          <span>Tiếng Việt & song ngữ</span>
+          <span>Tất cả</span>
           <ChevronDown aria-hidden className="h-4 w-4" />
         </div>
       </div>

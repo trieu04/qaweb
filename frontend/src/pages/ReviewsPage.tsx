@@ -90,7 +90,7 @@ export function ReviewsPage() {
     <PageLayout>
       <div className="reviews-page section-shell space-y-10 py-12 md:py-16">
         <div className="space-y-4">
-          <h1 className="bookflow-page-title">Góc độc giả</h1>
+          <h1 className="bookflow-page-title font-[Gelasio]">Góc độc giả</h1>
           <p className="max-w-3xl text-lg leading-8 text-brand-ink-muted">Theo dõi cảm nhận thật từ cộng đồng Bookflow để chọn cuốn sách phù hợp và xây dựng thêm niềm tin trước khi trao đổi.</p>
         </div>
 

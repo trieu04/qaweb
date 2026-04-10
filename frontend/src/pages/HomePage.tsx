@@ -65,7 +65,7 @@ export function HomePage() {
 
   return (
     <PageLayout>
-      <div className="home-page section-shell space-y-24 py-12 md:py-16">
+      <div className="home-page section-shell space-y-36 py-12 md:py-16">
         <HeroSection />
         <HowItWorksSection />
         <AboutSection />

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { MapPin, ShieldCheck } from "lucide-react";
+import { ChevronLeft, MapPin, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { TrustCard } from "@/components/shared/TrustCard";
@@ -35,11 +35,11 @@ export function ExchangeDetailView({ listing, owner, offeredBooks }: ExchangeDet
       />
 
       <button
-        className="focus-ring flex items-center gap-2 rounded-full px-2 py-1 text-sm font-semibold text-brand-secondary"
+        className="focus-ring flex items-center gap-2 rounded-full px-2 py-1 text-sm font-semibold text-brand-primary"
         onClick={() => navigate(-1)}
         type="button"
       >
-        <span aria-hidden>←</span> Quay lại
+        <ChevronLeft /> Quay lại
       </button>
 
       <section className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">

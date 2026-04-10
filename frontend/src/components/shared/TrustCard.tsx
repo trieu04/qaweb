@@ -25,24 +25,24 @@ export function TrustCard({ user }: { user: UserProfile }) {
           <RatingStars count={user.ratingCount} value={user.ratingAverage} />
         </div>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="hidden flex-wrap gap-2">
         {user.trustBadges.map((badge) => (
           <Badge key={badge} tone="success">
             {badgeLabels[badge]}
           </Badge>
         ))}
       </div>
-      <div className="rounded-[16px] bg-brand-cream p-4 text-sm leading-6 text-brand-ink-muted">
+      <div className="hidden rounded-[16px] bg-brand-cream p-4 text-sm leading-6 text-brand-ink-muted">
         Đã hoàn tất <span className="font-semibold text-brand-ink">{user.completedExchangeCount} cuộc trao đổi</span>. Luôn xác nhận điểm hẹn công cộng và giờ gặp rõ ràng.
       </div>
       {safetyAction ? (
-        <div className="rounded-[16px] border border-[#eadfce] bg-[#fcfaf6] p-4 text-sm leading-6 text-brand-ink-muted">
+        <div className="hidden rounded-[16px] border border-[#eadfce] bg-[#fcfaf6] p-4 text-sm leading-6 text-brand-ink-muted">
           {safetyAction === "report"
             ? "Chức năng báo cáo sẽ được kết nối trong bước tích hợp tiếp theo. Hiện tại Bookflow vẫn ưu tiên nhắc bạn lưu lại bằng chứng và xác nhận điểm hẹn an toàn trước khi tiếp tục cuộc trao đổi."
             : "Chức năng chặn hiện đang ở trạng thái mô phỏng. Nếu bạn cảm thấy không an tâm, hãy dừng liên hệ và chọn một đối tác khác trong danh sách đã xác minh."}
         </div>
       ) : null}
-      <div className="flex flex-wrap gap-3">
+      <div className="hidden flex-wrap gap-3">
         <Button onClick={() => setSafetyAction("report")} variant="ghost">Báo cáo</Button>
         <Button onClick={() => setSafetyAction("block")} variant="subtle">Chặn</Button>
       </div>
