@@ -1,32 +1,42 @@
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { Heart, MessageCircle, Share2 } from "lucide-react";
 import { RatingStars } from "@/components/ui/RatingStars";
-import { formatDateLabel } from "@/lib/utils";
+import { formatRelativeHours } from "@/lib/utils";
 import type { BookListing, ReviewEntry, UserProfile } from "@/lib/types";
 
 export function ReviewCard({ review, reviewer, book }: { review: ReviewEntry; reviewer: UserProfile; book: BookListing }) {
   return (
-    <Card className="flex flex-col gap-5 p-6">
-      <div className="flex items-center gap-4">
-        <Avatar name={reviewer.displayName} src={reviewer.avatarUrl} />
-        <div className="space-y-1">
-          <h2 className="text-lg font-semibold text-brand-ink">{reviewer.displayName}</h2>
-          <p className="text-sm text-brand-ink-muted">{formatDateLabel(review.createdAt)}</p>
+    <Card className="bookflow-shadow-soft rounded-[28px] border-0 bg-white p-7 shadow-[0_12px_36px_rgba(49,49,49,0.08)]">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <Avatar name={reviewer.displayName} src={reviewer.avatarUrl} />
+          <div className="space-y-1">
+            <h2 className="text-lg font-semibold text-brand-ink">{reviewer.displayName}</h2>
+            <p className="text-sm text-brand-ink-muted">{formatRelativeHours(3)}</p>
+          </div>
+        </div>
+        <RatingStars value={review.rating} />
+      </div>
+      <div className="mt-5 space-y-3">
+        <h3 className="text-[1.4rem] font-semibold text-brand-ink">{review.headline ?? "Đánh giá từ cộng đồng"}</h3>
+        <p className="leading-8 text-brand-ink-muted">{review.body}</p>
+      </div>
+      <div className="mt-6 rounded-[24px] bg-white p-4 shadow-[0_10px_24px_rgba(49,49,49,0.06)] ring-1 ring-[#f1ece3]">
+        <div className="flex items-center gap-4">
+          <img alt={book.title} className="h-24 w-18 rounded-[16px] object-cover" src={book.coverImageUrl} />
+          <div className="space-y-2">
+            <h4 className="text-lg font-semibold text-brand-ink">{book.title}</h4>
+            <p className="text-sm text-brand-ink-muted">{book.author}</p>
+            <Badge tone="success">{book.genre}</Badge>
+          </div>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <RatingStars value={review.rating} />
-        <Badge tone="outline">{book.title}</Badge>
-      </div>
-      <div className="space-y-2">
-        <h3 className="text-xl font-semibold text-brand-ink">{review.headline ?? "Đánh giá từ cộng đồng"}</h3>
-        <p className="leading-7 text-brand-ink-muted">{review.body}</p>
-      </div>
-      <div className="flex gap-4 text-sm text-brand-ink-muted">
-        <span>👍 {review.likeCount}</span>
-        <span>💬 {review.commentCount}</span>
-        <span>🚩 Báo cáo</span>
+      <div className="mt-6 flex gap-6 text-sm text-brand-ink-muted">
+        <span className="flex items-center gap-2"><Heart className="h-4 w-4" /> {review.likeCount}</span>
+        <span className="flex items-center gap-2"><MessageCircle className="h-4 w-4" /> {review.commentCount}</span>
+        <span className="flex items-center gap-2"><Share2 className="h-4 w-4" /> Share</span>
       </div>
     </Card>
   );

@@ -17,6 +17,20 @@ export function formatDateLabel(value: string) {
   }).format(new Date(value));
 }
 
+export function formatShortDateTime(value: string) {
+  return new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    day: "numeric",
+    month: "long"
+  }).format(new Date(value));
+}
+
+export function formatRelativeHours(hoursAgo: number) {
+  return `${hoursAgo} giờ trước`;
+}
+
 export function getInitials(name: string) {
   return name
     .split(" ")

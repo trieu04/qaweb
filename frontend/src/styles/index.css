@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -40,9 +41,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top right, rgba(209, 122, 34, 0.14), transparent 30%),
-    linear-gradient(180deg, #fffefc 0%, #fff8f0 100%);
+  background: #fffefc;
   color: var(--color-brand-ink);
 }
 
@@ -68,11 +67,58 @@ select {
   padding-inline: clamp(1.25rem, 4vw, 5rem);
 }
 
+.section-shell {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 5rem);
+}
+
 .surface-card {
   border: 1px solid var(--color-brand-border);
-  border-radius: 16px;
+  border-radius: 24px;
   background: var(--color-brand-card);
   box-shadow: var(--shadow-bookflow-card);
+}
+
+.bookflow-shadow-soft {
+  box-shadow: 0 16px 40px rgba(63, 47, 33, 0.08);
+}
+
+.bookflow-shadow-hero {
+  box-shadow: 0 30px 80px rgba(63, 47, 33, 0.12);
+}
+
+.orange-button-shadow {
+  box-shadow: 0 12px 30px rgba(209, 122, 34, 0.28);
+}
+
+.section-kicker {
+  color: #3f6f5a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.placeholder-grid {
+  background-image:
+    linear-gradient(45deg, rgba(0, 0, 0, 0.06) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.06) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.06) 75%);
+  background-size: 26px 26px;
+  background-position: 0 0, 0 13px, 13px -13px, -13px 0;
+  background-color: #efefef;
+}
+
+.bookflow-page-title {
+  color: #315f4a;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.orange-footer {
+  background: #d17a22;
 }
 
 .focus-ring:focus-visible {

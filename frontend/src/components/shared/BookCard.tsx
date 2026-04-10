@@ -1,35 +1,40 @@
 import { Link } from "react-router-dom";
-import { Badge } from "@/components/ui/Badge";
+import { Share2, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { RatingStars } from "@/components/ui/RatingStars";
 import { routes } from "@/lib/routes";
 import type { BookListing, UserProfile } from "@/lib/types";
 
 export function BookCard({ listing, owner }: { listing: BookListing; owner: UserProfile }) {
   return (
-    <Card className="flex h-full flex-col overflow-hidden">
-      <img alt={listing.title} className="aspect-[4/5] w-full object-cover" src={listing.coverImageUrl} />
-      <div className="flex flex-1 flex-col gap-4 p-5">
-        <div className="flex flex-wrap gap-2">
-          <Badge>{listing.genre}</Badge>
-          <Badge tone="outline">{listing.condition}</Badge>
+    <Card className="bookflow-shadow-soft flex h-full flex-col overflow-hidden rounded-[26px] border-0 bg-white shadow-[0_10px_32px_rgba(49,49,49,0.08)]">
+      <div className="relative">
+        <img alt={listing.title} className="aspect-[0.92] w-full object-cover" src={listing.coverImageUrl} />
+        <div className="absolute right-4 top-0 flex h-14 w-10 items-center justify-center rounded-b-[18px] bg-brand-primary text-lg text-white shadow-lg">
+          <Star className="h-4.5 w-4.5 fill-current" />
         </div>
-        <div className="space-y-2">
-          <h2 className="text-xl font-semibold text-brand-ink">{listing.title}</h2>
+      </div>
+      <div className="flex flex-1 flex-col gap-4 px-5 pb-5 pt-4">
+        <div className="space-y-1">
+          <h2 className="text-[1.35rem] font-semibold capitalize text-brand-ink">{listing.title}</h2>
           <p className="text-sm text-brand-ink-muted">{listing.author}</p>
-          <p className="line-clamp-3 text-sm leading-6 text-brand-ink-muted">{listing.description}</p>
         </div>
-        <div className="mt-auto space-y-4">
-          <div className="rounded-[16px] bg-brand-cream px-4 py-3 text-sm text-brand-ink-muted">
-            Chủ sách: <span className="font-semibold text-brand-ink">{owner.displayName}</span>
+        <div className="border-t border-[#eae5dc] pt-4">
+          <div className="flex items-center gap-3">
+            <img alt={owner.displayName} className="h-10 w-10 rounded-full object-cover" src={owner.avatarUrl} />
+            <div>
+              <p className="text-sm font-semibold text-brand-ink">{owner.displayName}</p>
+              <p className="text-xs text-brand-ink-muted">{owner.locationLabel}</p>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <RatingStars count={owner.ratingCount} value={listing.ratingSnapshot ?? owner.ratingAverage} />
-            <Link to={routes.exchangeDetail(listing.id)}>
-              <Button variant="ghost">Xem chi tiết</Button>
-            </Link>
-          </div>
+        </div>
+        <div className="mt-auto flex items-center gap-3">
+          <Link className="flex-1" to={routes.exchangeDetail(listing.id)}>
+            <Button className="w-full justify-center rounded-[18px] py-3 text-sm shadow-none" variant="primary">Yêu cầu trao đổi</Button>
+          </Link>
+          <button className="grid h-12 w-12 place-items-center rounded-[18px] border border-[#ddd2c4] text-brand-secondary" type="button">
+            <Share2 className="h-4.5 w-4.5" />
+          </button>
         </div>
       </div>
     </Card>
