@@ -13,6 +13,9 @@ interface RequestCardProps {
   requestedBook: BookListing;
   offeredBooks: BookListing[];
   actionsDisabled?: boolean;
+  onAccept?: (requestId: string) => void;
+  onReject?: (requestId: string) => void;
+  onComplete?: (requestId: string) => void;
 }
 
 function ExchangePair({
@@ -49,7 +52,7 @@ function ExchangePair({
   );
 }
 
-export function RequestCard({ request, requester, recipient, requestedBook, offeredBooks, actionsDisabled = false }: RequestCardProps) {
+export function RequestCard({ request, requester, recipient, requestedBook, offeredBooks, actionsDisabled = false, onAccept, onReject, onComplete }: RequestCardProps) {
   const primaryOfferedBook = offeredBooks[0];
   const isOutgoing = request.requesterId === currentUser.id;
   const counterpart = isOutgoing ? recipient : requester;
@@ -115,7 +118,7 @@ export function RequestCard({ request, requester, recipient, requestedBook, offe
           </div>
           <div className="mt-5 flex items-center justify-between text-sm text-brand-ink-muted">
             <p>Dự kiến giao: 24 tháng 10</p>
-            <button className="focus-ring flex items-center gap-2 rounded-full px-2 py-1 font-semibold text-brand-secondary" type="button">Xem chi tiết <ArrowRight className="h-4 w-4" /></button>
+            <button className="focus-ring flex items-center gap-2 rounded-full px-2 py-1 font-semibold text-brand-secondary" onClick={() => onComplete?.(request.id)} type="button">Hoàn tất trao đổi <ArrowRight className="h-4 w-4" /></button>
           </div>
         </div>
       </Card>
@@ -178,12 +181,7 @@ export function RequestCard({ request, requester, recipient, requestedBook, offe
           </div>
           <span className="rounded-full bg-[#fff1df] px-4 py-2 text-sm font-semibold text-brand-primary">Đã gửi yêu cầu</span>
         </div>
-        <div className="flex items-center gap-4 rounded-[24px] bg-[#fcfaf5] p-5">
-          <img alt={requestedBook.title} className="h-20 w-16 rounded-[12px] object-cover" src={requestedBook.coverImageUrl} />
-          <div className="text-sm leading-7 text-brand-ink-muted">
-            Bạn đã yêu cầu đổi <span className="font-semibold text-brand-ink">&quot;{requestedBook.title}&quot;</span> để lấy <span className="font-semibold text-brand-ink">&quot;{primaryOfferedBook?.title}&quot;</span>.
-          </div>
-        </div>
+        <ExchangePair leftBook={primaryOfferedBook} leftLabel={isOutgoing ? "Bạn đã đề xuất" : "Họ đề xuất"} muted rightBook={requestedBook} rightLabel={isOutgoing ? "Sách họ giữ" : "Sách của bạn"} />
         <div className="mt-5 flex justify-end">
           <button className="focus-ring rounded-full px-2 py-1 text-sm font-semibold text-brand-primary disabled:cursor-not-allowed disabled:opacity-45" disabled={actionsDisabled} type="button">Huỷ yêu cầu</button>
         </div>
@@ -204,10 +202,10 @@ export function RequestCard({ request, requester, recipient, requestedBook, offe
         <StatusChip status="pending" />
       </div>
       <ExchangePair leftBook={primaryOfferedBook} leftLabel="Họ đề xuất" rightBook={requestedBook} rightLabel="Sách của bạn" />
-      <div className="mt-5 flex flex-wrap justify-end gap-3">
-        <Button className="rounded-[16px] px-6" disabled={actionsDisabled} variant="ghost">Từ chối</Button>
-        <Button className="rounded-[16px] px-6" disabled={actionsDisabled}>Chấp nhận yêu cầu</Button>
-      </div>
-    </Card>
-  );
-}
+        <div className="mt-5 flex flex-wrap justify-end gap-3">
+          <Button className="rounded-[16px] px-6" disabled={actionsDisabled} onClick={() => onReject?.(request.id)} variant="ghost">Từ chối</Button>
+          <Button className="rounded-[16px] px-6" disabled={actionsDisabled} onClick={() => onAccept?.(request.id)}>Chấp nhận yêu cầu</Button>
+        </div>
+      </Card>
+    );
+  }

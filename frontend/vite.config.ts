@@ -8,6 +8,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    proxy: {
+      "/api": "http://localhost:6701",
+    },
+  },
   resolve: {
     alias: {
       "@": resolve(__dirname, "src"),

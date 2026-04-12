@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MessageSquare, Share2, Star } from "lucide-react";
+import { MessageSquare, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { routes } from "@/lib/routes";

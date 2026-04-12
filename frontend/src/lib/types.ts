@@ -26,6 +26,9 @@ export interface BookListing {
   coverImageUrl: string;
   description: string;
   ownerId: string;
+  ownerAreaLabel?: string;
+  distanceKm?: number | null;
+  distancePriorityRank?: number | null;
   ratingSnapshot?: number;
   availabilityStatus: AvailabilityStatus;
 }
@@ -61,7 +64,7 @@ export interface ChatThread {
   participantIds: [string, string];
   contextLabel: string;
   unreadCount: number;
-  lastMessageAt: string;
+  lastMessageAt: string | null;
 }
 
 export interface ChatMessage {

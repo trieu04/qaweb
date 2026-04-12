@@ -11,12 +11,14 @@ export function ReviewCard({
   review,
   reviewer,
   book,
-  actionsDisabled = false
+  actionsDisabled = false,
+  onToggleLike,
 }: {
   review: ReviewEntry;
   reviewer: UserProfile;
   book: BookListing;
   actionsDisabled?: boolean;
+  onToggleLike?: (reviewId: string) => void;
 }) {
   return (
     <Card className="bookflow-shadow-soft rounded-[28px] border-0 bg-white p-7 shadow-[0_12px_36px_rgba(49,49,49,0.08)]">
@@ -45,7 +47,7 @@ export function ReviewCard({
         </div>
       </div>
       <div className="mt-6 flex flex-wrap gap-4 text-sm text-brand-ink-muted">
-        <span className="flex items-center gap-2"><Heart className="h-4 w-4" /> {review.likeCount}</span>
+        <Button className="flex items-center gap-2 rounded-full px-3 py-1 " disabled={actionsDisabled} onClick={() => onToggleLike?.(review.id)} type="button"><Heart className="h-4 w-4" /> {review.likeCount}</Button>
         <span className="flex items-center gap-2"><MessageCircle className="h-4 w-4" /> {review.commentCount}</span>
         <Button className="rounded-full px-4 py-2 text-sm" disabled={actionsDisabled} variant="ghost"><Share2 className="h-4 w-4" /> Chia sẻ</Button>
       </div>

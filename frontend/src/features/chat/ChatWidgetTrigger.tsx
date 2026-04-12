@@ -1,4 +1,4 @@
-import { MessageCircle, MessageSquare, MessageSquareText } from "lucide-react";
+import { MessageSquareText } from "lucide-react";
 
 interface ChatWidgetTriggerProps {
   expanded: boolean;
@@ -17,7 +17,7 @@ export function ChatWidgetTrigger({ expanded, unreadCount, onToggle }: ChatWidge
     >
       <span className="grid h-9 w-9 place-items-center rounded-full cursor-pointer"><MessageSquareText aria-hidden className="" /></span>
       
-      {/* {unreadCount ? <span className="rounded-full bg-white px-2 py-1 text-xs text-brand-primary">{unreadCount}</span> : null} */}
+      {unreadCount ? <span className="rounded-full bg-white px-2 py-1 text-xs text-brand-primary">{unreadCount}</span> : null}
     </button>
   );
 }

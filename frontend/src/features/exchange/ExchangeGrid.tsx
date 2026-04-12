@@ -1,13 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { BookCard } from "@/components/shared/BookCard";
-import { users } from "@/fixtures/users";
+import { currentUser, users } from "@/fixtures/users";
 import type { BookListing, UserProfile } from "@/lib/types";
 
 const PAGE_SIZE = 6;
 
 function resolveOwner(listing: BookListing): UserProfile | undefined {
-  return users.find((user) => user.id === listing.ownerId);
+  return (
+    users.find((user) => user.id === listing.ownerId) ?? {
+      ...currentUser,
+      id: listing.ownerId,
+      displayName: listing.ownerId,
+      locationLabel: listing.ownerAreaLabel ?? "Chưa rõ khu vực",
+    }
+  );
 }
 
 interface ExchangeGridProps {

@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, MapPin, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -5,7 +6,6 @@ import { Button } from "@/components/ui/Button";
 import { TrustCard } from "@/components/shared/TrustCard";
 import { routes } from "@/lib/routes";
 import type { BookListing, UserProfile } from "@/lib/types";
-import type { OwnedBookSummary } from "@/fixtures/ownedBooks";
 
 const conditionLabelMap: Record<BookListing["condition"], string> = {
   new: "Mới",
@@ -17,12 +17,33 @@ const conditionLabelMap: Record<BookListing["condition"], string> = {
 interface ExchangeDetailViewProps {
   listing: BookListing;
   owner: UserProfile;
-  offeredBooks: OwnedBookSummary[];
+  offeredBooks: BookListing[];
+  onSubmitRequest: (input: { offeredBookIds: string[]; locationLabel: string; message: string }) => Promise<void>;
+  isSubmitting?: boolean;
+  submitError?: string | null;
+  submitSuccess?: string | null;
 }
 
-export function ExchangeDetailView({ listing, owner, offeredBooks }: ExchangeDetailViewProps) {
+export function ExchangeDetailView({ listing, owner, offeredBooks, onSubmitRequest, isSubmitting = false, submitError, submitSuccess }: ExchangeDetailViewProps) {
   const navigate = useNavigate();
   const conditionLabel = conditionLabelMap[listing.condition];
+  const [selectedBookId, setSelectedBookId] = useState<string | null>(offeredBooks[0]?.id ?? null);
+  const [locationLabel, setLocationLabel] = useState("Thư viện Tổng hợp Quận 1");
+  const [message, setMessage] = useState("Xin chào, mình rất muốn đổi cuốn này và có thể chủ động thời gian vào cuối tuần.");
+
+  const selectedBook = useMemo(() => offeredBooks.find((book) => book.id === selectedBookId) ?? null, [offeredBooks, selectedBookId]);
+
+  async function handleSubmit() {
+    if (!selectedBook) {
+      return;
+    }
+
+    await onSubmitRequest({
+      offeredBookIds: [selectedBook.id],
+      locationLabel,
+      message,
+    });
+  }
 
   return (
     <div className="exchange-detail-page section-shell space-y-10 py-12 md:py-16">
@@ -75,37 +96,46 @@ export function ExchangeDetailView({ listing, owner, offeredBooks }: ExchangeDet
           </div>
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {offeredBooks.map((book) => (
-              <div className="rounded-[24px] bg-[#fcfaf6] p-4 text-center" key={book.id}>
+              <button
+                className={`rounded-[24px] p-4 text-center ${selectedBookId === book.id ? "bg-[#fff1df] ring-2 ring-brand-primary" : "bg-[#fcfaf6]"}`}
+                key={book.id}
+                onClick={() => setSelectedBookId(book.id)}
+                type="button"
+              >
                 <img
                   alt={book.title}
                   className="mx-auto mb-4 h-36 w-24 rounded-[16px] object-cover"
                   src={book.coverImageUrl}
                 />
                 <p className="text-sm font-semibold text-brand-ink">{book.title}</p>
-              </div>
+              </button>
             ))}
-            <div className="rounded-[24px] border-2 border-dashed border-[#d9cdbb] bg-[#fcfaf6] p-4 text-center">
-              <div className="mx-auto mb-4 grid h-36 w-24 place-items-center rounded-[16px] bg-white text-4xl text-brand-primary">
-                +
-              </div>
-              <p className="text-sm font-semibold text-brand-ink">Thêm sách mới</p>
-            </div>
           </div>
           <div className="grid gap-5">
             <div className="rounded-[24px] border border-[#e7decd] px-5 py-4">
               <p className="mb-2 text-sm font-semibold text-brand-secondary">Địa điểm nhận sách</p>
-              <p className="flex items-start gap-2 text-sm text-brand-ink-muted"><MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />Ưu tiên thư viện, nhà sách công cộng hoặc quán cà phê sáng rõ để cả hai bên dễ xác nhận và an tâm gặp mặt.</p>
+              <div className="flex items-start gap-2 text-sm text-brand-ink-muted">
+                <MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
+                <div className="w-full space-y-3">
+                  <p>Ưu tiên thư viện, nhà sách công cộng hoặc quán cà phê sáng rõ để cả hai bên dễ xác nhận và an tâm gặp mặt.</p>
+                  <input className="w-full rounded-full border border-[#ddd2c4] px-4 py-3 text-sm outline-none" onChange={(event) => setLocationLabel(event.target.value)} value={locationLabel} />
+                </div>
+              </div>
             </div>
             <div className="rounded-[24px] border border-[#e7decd] px-5 py-4">
               <p className="mb-2 text-sm font-semibold text-brand-secondary">Lời nhắn</p>
-              <p className="text-sm text-brand-ink-muted">Xin chào, mình rất muốn đổi cuốn này và có thể chủ động thời gian vào cuối tuần.</p>
+              <textarea className="min-h-28 w-full rounded-[20px] border border-[#ddd2c4] px-4 py-3 text-sm outline-none" onChange={(event) => setMessage(event.target.value)} value={message} />
             </div>
             <div className="rounded-[24px] bg-[#fff1df] px-5 py-4 text-sm leading-7 text-brand-ink-muted">
               <p className="flex items-center gap-2 font-semibold text-brand-primary"><ShieldCheck aria-hidden className="h-4.5 w-4.5" />Quy trình đặt cọc & giao sách an toàn</p>
               Bạn chỉ cần hoàn tất đặt cọc sau khi chủ sách chấp nhận yêu cầu. Hiện tại hãy xác nhận điểm hẹn công cộng, tránh chia sẻ thông tin nhạy cảm và ưu tiên khung giờ đông người trước khi gửi.
             </div>
+            {submitError ? <p className="text-sm font-medium text-red-600">{submitError}</p> : null}
+            {submitSuccess ? <p className="text-sm font-medium text-green-700">{submitSuccess}</p> : null}
           </div>
-          <Button className="orange-button-shadow w-full rounded-[22px] py-4 text-base">Gửi yêu cầu</Button>
+          <Button className="orange-button-shadow w-full rounded-[22px] py-4 text-base" disabled={!selectedBook || isSubmitting || locationLabel.trim().length === 0} onClick={() => void handleSubmit()}>
+            {isSubmitting ? "Đang gửi yêu cầu..." : `Gửi yêu cầu với ${selectedBook?.title ?? "sách đã chọn"}`}
+          </Button>
         </div>
       </section>
     </div>

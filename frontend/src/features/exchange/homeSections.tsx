@@ -1,28 +1,7 @@
 import { ArrowRight, Building2, Compass, Play, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-
-export const howItWorksSteps = [
-  {
-    number: "1",
-    title: "Đăng sách",
-    description: "Đăng những cuốn sách bạn muốn chia sẻ với cộng đồng."
-  },
-  {
-    number: "2",
-    title: "Khám phá",
-    description: "Duyệt qua hàng ngàn đầu sách từ những người đọc khác."
-  },
-  {
-    number: "3",
-    title: "Yêu cầu",
-    description: "Gửi yêu cầu trao đổi cuốn sách của bạn lấy cuốn khác."
-  },
-  {
-    number: "4",
-    title: "Giao nhận",
-    description: "Hẹn gặp an toàn hoặc gửi sách qua đường bưu điện."
-  }
-];
+import heroImageSrc from "@/assets/hero-image.jpg";
+import aboutImageSrc from "@/assets/about-image.jpg";
 
 export const coreValues = [
   {
@@ -54,7 +33,9 @@ export function HeroSection() {
         </p>
         <Button className="orange-button-shadow rounded-full px-8 py-4 text-base">Khám phá sách <ArrowRight /></Button>
       </div>
-      <div className="placeholder-grid bookflow-shadow-hero aspect-[1.08] rounded-[34px] border border-[#ebe5da]" />
+      <div className="placeholder-grid bookflow-shadow-hero aspect-[1.08] rounded-[34px] border overflow-hidden border-[#ebe5da]" >
+        <img alt="Hero image" className="h-full w-full object-cover" src={heroImageSrc} />
+      </div>
     </section>
   );
 }
@@ -90,7 +71,9 @@ export function AboutSection() {
   return (
     <section className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
 
-      <div className="placeholder-grid bookflow-shadow-hero aspect-[1.14] rounded-[34px] border border-[#ebe5da]" />
+      <div className="placeholder-grid bookflow-shadow-hero aspect-[1.14] rounded-[34px] overflow-hidden border border-[#ebe5da]" >
+        <img alt="About image" className="h-full w-full object-cover" src={aboutImageSrc} />
+      </div>
             <div className="space-y-5">
         <h2 className="text-[clamp(2.1rem,4vw,3.6rem)] leading-[1.08] tracking-[-0.03em] text-brand-secondary font-[Gelasio]">
           BOOKFLOW - Dòng chảy ước mơ về sách

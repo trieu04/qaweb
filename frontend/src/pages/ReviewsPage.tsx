@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { PageLayout } from "@/components/shared/PageLayout";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -6,10 +6,11 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
 import { ReviewsFeed } from "@/features/reviews/ReviewsFeed";
 import { ReviewsFilters, type ReviewsFilter } from "@/features/reviews/ReviewsFilters";
+import { createReview, getReviews, toggleReviewLike } from "@/lib/api";
 import { listings } from "@/fixtures/listings";
-import { reviews } from "@/fixtures/reviews";
 import { users } from "@/fixtures/users";
 import { routes } from "@/lib/routes";
+import type { ReviewEntry } from "@/lib/types";
 
 export function ReviewsPage() {
   const navigate = useNavigate();
@@ -19,6 +20,41 @@ export function ReviewsPage() {
   const requestedFilter = searchParams.get("filter");
   const activeFilter: ReviewsFilter = requestedFilter === "top-rated" || requestedFilter === "fiction" || requestedFilter === "non-fiction" || requestedFilter === "recent" ? requestedFilter : "all";
   const trendingBooks = listings.filter((listing) => ["listing-6", "listing-4", "listing-1", "listing-5"].includes(listing.id));
+  const [reviews, setReviews] = useState<ReviewEntry[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadReviews() {
+      setIsLoading(true);
+      setErrorMessage(null);
+
+      try {
+        const response = await getReviews(activeFilter, searchQuery);
+
+        if (!cancelled) {
+          setReviews(response.items);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setErrorMessage(error instanceof Error ? error.message : "Không thể tải bảng tin đánh giá.");
+          setReviews([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    void loadReviews();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeFilter, searchQuery]);
 
   const enrichedReviews = useMemo(
     () => reviews.flatMap((review) => {
@@ -26,7 +62,7 @@ export function ReviewsPage() {
       const book = listings.find((listing) => listing.id === review.bookId);
       return reviewer && book ? [{ book, review, reviewer }] : [];
     }),
-    []
+    [reviews]
   );
 
   const filteredReviews = useMemo(() => {
@@ -61,6 +97,48 @@ export function ReviewsPage() {
     }),
     [enrichedReviews]
   );
+
+  async function handleCreateReview() {
+    const selectedBookId = window.prompt("Nhập mã đầu sách bạn muốn đánh giá:", "listing-1");
+    if (!selectedBookId?.trim()) {
+      return;
+    }
+
+    const ratingValue = Number(window.prompt("Chọn số sao (1-5):", "5") ?? "5");
+    const headline = window.prompt("Tiêu đề ngắn cho đánh giá:", "Một cuốn sách đáng đọc") ?? undefined;
+    const body = window.prompt(
+      "Nội dung đánh giá:",
+      "Một cuốn sách rất đáng đọc và trải nghiệm trao đổi này cũng khiến mình muốn giới thiệu cho nhiều người khác."
+    );
+
+    if (!body?.trim()) {
+      return;
+    }
+
+    await createReview({
+      bookId: selectedBookId.trim(),
+      rating: Number.isFinite(ratingValue) ? Math.max(1, Math.min(5, ratingValue)) : 5,
+      headline: headline?.trim() || undefined,
+      body: body.trim(),
+    });
+
+    const response = await getReviews(activeFilter, searchQuery);
+    setReviews(response.items);
+  }
+
+  async function handleToggleLike(reviewId: string) {
+    const response = await toggleReviewLike(reviewId);
+    setReviews((currentReviews) =>
+      currentReviews.map((review) =>
+        review.id === reviewId
+          ? {
+              ...review,
+              likeCount: response.likeCount,
+            }
+          : review
+      )
+    );
+  }
 
   function updateParams(nextFilter: ReviewsFilter, nextQuery: string) {
     const nextParams = new URLSearchParams(searchParams);
@@ -102,15 +180,15 @@ export function ReviewsPage() {
           searchQuery={searchQuery}
         />
 
-        {previewState === "loading" ? (
+        {previewState === "loading" || isLoading ? (
           <div className="grid gap-6">
             <LoadingSkeleton className="min-h-[16rem]" lines={5} />
             <LoadingSkeleton className="min-h-[16rem]" lines={5} />
           </div>
         ) : null}
 
-        {previewState === "error" ? (
-          <ErrorState actionLabel="Mở lại trang review" description="Không thể tải bảng tin đánh giá lúc này. Hãy thử lại hoặc quay về sau ít phút." onAction={() => navigate(routes.reviews)} title="Bảng tin review đang tạm gián đoạn" />
+        {previewState === "error" || errorMessage ? (
+          <ErrorState actionLabel="Mở lại trang review" description={errorMessage ?? "Không thể tải bảng tin đánh giá lúc này. Hãy thử lại hoặc quay về sau ít phút."} onAction={() => navigate(routes.reviews)} title="Bảng tin review đang tạm gián đoạn" />
         ) : null}
 
         {previewState === "empty" ? (
@@ -118,7 +196,7 @@ export function ReviewsPage() {
         ) : null}
 
         {previewState !== "loading" && previewState !== "error" && previewState !== "empty" ? (
-          <ReviewsFeed actionsDisabled={previewState === "disabled-action"} items={filteredReviews} onResetFilters={resetFilters} trendingBooks={trendingBooks} />
+          <ReviewsFeed actionsDisabled={previewState === "disabled-action"} items={filteredReviews} onCreateReview={() => void handleCreateReview()} onResetFilters={resetFilters} onToggleLike={(reviewId) => void handleToggleLike(reviewId)} trendingBooks={trendingBooks} />
         ) : null}
       </div>
     </PageLayout>

@@ -19,9 +19,12 @@ interface RequestsListProps {
   activeStatus: RequestsStatusFilter;
   actionsDisabled?: boolean;
   onResetFilters?: () => void;
+  onAcceptRequest?: (requestId: string) => void;
+  onRejectRequest?: (requestId: string) => void;
+  onCompleteRequest?: (requestId: string) => void;
 }
 
-export function RequestsList({ items, activeStatus, activeTab, actionsDisabled = false, onResetFilters }: RequestsListProps) {
+export function RequestsList({ items, activeStatus, activeTab, actionsDisabled = false, onResetFilters, onAcceptRequest, onRejectRequest, onCompleteRequest }: RequestsListProps) {
   const [trustAction, setTrustAction] = useState<"report" | "block" | null>(null);
 
   if (items.length === 0) {
@@ -43,8 +46,8 @@ export function RequestsList({ items, activeStatus, activeTab, actionsDisabled =
 
   return (
     <div className="grid gap-6">
-      <div className="surface-card flex flex-col gap-4 rounded-[24px] p-5 md:flex-row md:items-center md:justify-between">
-        <div>
+      {/* <div className="surface-card flex flex-col gap-4 rounded-[24px] p-5 md:flex-row md:items-center md:justify-between">
+        <div >
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-secondary">Nhắc nhở trao đổi an toàn</p>
           <p className="mt-2 text-sm leading-7 text-brand-ink-muted">Luôn chọn điểm hẹn công cộng, xác nhận lại thời gian rõ ràng và chỉ tiếp tục khi bạn cảm thấy an tâm với đối tác trao đổi.</p>
         </div>
@@ -59,12 +62,15 @@ export function RequestsList({ items, activeStatus, activeTab, actionsDisabled =
             ? "Báo cáo chi tiết sẽ được hoàn thiện trong bước tích hợp tiếp theo. Trước mắt, hãy lưu lại lời nhắn, không chuyển cọc ngoài nền tảng và ưu tiên địa điểm công cộng nếu cần tiếp tục trao đổi."
             : "Tính năng chặn đang ở trạng thái mô phỏng. Bạn vẫn có thể dừng phản hồi, bỏ qua yêu cầu này và chọn một lời mời khác an toàn hơn."}
         </div>
-      ) : null}
+      ) : null} */}
       {items.map(({ offeredBooks, recipient, request, requestedBook, requester }) => (
         <RequestCard
           actionsDisabled={actionsDisabled}
           key={request.id}
           offeredBooks={offeredBooks}
+          onAccept={onAcceptRequest}
+          onComplete={onCompleteRequest}
+          onReject={onRejectRequest}
           recipient={recipient}
           request={request}
           requestedBook={requestedBook}

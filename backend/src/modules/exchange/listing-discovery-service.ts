@@ -1,5 +1,6 @@
+import { AppError } from "../../lib/errors.js";
 import { getActiveDiscoveryLocationPreference } from "../../db/queries/discovery-location-queries.js";
-import { listAvailableBookListings } from "../../db/queries/listing-discovery-queries.js";
+import { getBookListingById, listAvailableBookListings } from "../../db/queries/listing-discovery-queries.js";
 import { calculateDistanceKm } from "./distance-service.js";
 
 type DiscoverySort = "default" | "distance";
@@ -52,6 +53,11 @@ export function getDiscoveryListings(input: {
     return {
       id: listing.id,
       title: listing.title,
+      author: listing.author,
+      genre: listing.genre,
+      condition: listing.condition,
+      coverImageUrl: listing.coverImageUrl,
+      description: listing.description,
       ownerId: listing.ownerId,
       ownerAreaLabel: listing.ownerAreaLabel,
       distanceKm,
@@ -87,6 +93,11 @@ export function getDiscoveryListings(input: {
     items: sortedItems.map((item, index) => ({
       id: item.id,
       title: item.title,
+      author: item.author,
+      genre: item.genre,
+      condition: item.condition,
+      coverImageUrl: item.coverImageUrl,
+      description: item.description,
       ownerId: item.ownerId,
       ownerAreaLabel: item.ownerAreaLabel,
       distanceKm: item.distanceKm,
@@ -97,4 +108,14 @@ export function getDiscoveryListings(input: {
     sort,
     distanceSource: preference?.source ?? "unavailable",
   };
+}
+
+export function getDiscoveryListingDetail(listingId: string) {
+  const listing = getBookListingById(listingId);
+
+  if (!listing) {
+    throw new AppError("NOT_FOUND", "Không tìm thấy đầu sách.");
+  }
+
+  return listing;
 }

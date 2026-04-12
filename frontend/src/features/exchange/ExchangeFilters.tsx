@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, LocateFixed, Search, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { BookCondition } from "@/lib/types";
 
@@ -23,6 +23,9 @@ interface ExchangeFiltersProps {
   searchQuery: string;
   selectedGenres: string[];
   selectedCondition: BookCondition | "all";
+  isDistanceSortActive?: boolean;
+  locationStatusLabel?: string | null;
+  onEnableNearbySort?: () => void;
   onSearchChange: (value: string) => void;
   onGenreToggle: (genre: string) => void;
   onConditionChange: (condition: BookCondition | "all") => void;
@@ -32,6 +35,9 @@ function FilterContent({
   searchQuery,
   selectedGenres,
   selectedCondition,
+  isDistanceSortActive = false,
+  locationStatusLabel,
+  onEnableNearbySort,
   onSearchChange,
   onGenreToggle,
   onConditionChange
@@ -96,6 +102,17 @@ function FilterContent({
           <ChevronDown aria-hidden className="h-4 w-4" />
         </div>
       </div>
+      {locationStatusLabel || onEnableNearbySort ? (
+        <div className="space-y-3 border-t border-[#ddd2c4] pt-6">
+          {locationStatusLabel ? <p className="text-sm leading-6 text-brand-ink-muted">{locationStatusLabel}</p> : null}
+          {onEnableNearbySort ? (
+            <Button className="w-full justify-center rounded-full px-5" onClick={onEnableNearbySort} variant={isDistanceSortActive ? "primary" : "ghost"}>
+              <LocateFixed className="h-4 w-4" />
+              {isDistanceSortActive ? "Đang ưu tiên gần bạn" : "Ưu tiên gần bạn"}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -27,6 +27,8 @@ interface ChatWidgetPanelProps {
   onCollapse: () => void;
   onDraftChange: (value: string) => void;
   onRetryFailedMessage: () => void;
+  onSendMessage: () => void;
+  sendDisabledReason?: boolean;
 }
 
 function deliveryLabel(message: ChatMessage) {
@@ -59,7 +61,9 @@ export function ChatWidgetPanel({
   onClose,
   onCollapse,
   onDraftChange,
-  onRetryFailedMessage
+  onRetryFailedMessage,
+  onSendMessage,
+  sendDisabledReason = false,
 }: ChatWidgetPanelProps) {
   if (!expanded) {
     return null;
@@ -68,7 +72,7 @@ export function ChatWidgetPanel({
   const isLoading = previewState === "loading";
   const isEmpty = previewState === "empty";
   const isError = previewState === "error";
-  const sendDisabled = previewState === "send-disabled" || previewState === "disabled-action";
+  const sendDisabled = previewState === "send-disabled" || previewState === "disabled-action" || sendDisabledReason;
   const sendFailed = previewState === "send-failed";
   const displayMessages = sendFailed
     ? [...messages, { ...failedPreviewMessage, sentAt: new Date().toISOString(), threadId: thread?.id ?? failedPreviewMessage.threadId }]
@@ -145,10 +149,10 @@ export function ChatWidgetPanel({
       </div>
 
       <div className="border-t border-[#efebe3] bg-white px-5 py-4">
-        <div className="mb-3 rounded-[18px] bg-[#fef7ed] px-4 py-3 text-xs leading-6 text-brand-ink-muted">
+        {/* <div className="mb-3 rounded-[18px] bg-[#fef7ed] px-4 py-3 text-xs leading-6 text-brand-ink-muted">
           <p className="flex items-center gap-2 font-semibold text-brand-primary"><ShieldCheck aria-hidden className="h-4 w-4" />Nhắc nhở giao sách an toàn</p>
           Luôn hẹn ở địa điểm công cộng, xác nhận lại thời gian rõ ràng và tránh chia sẻ thông tin nhạy cảm trong khung chat.
-        </div>
+        </div> */}
         <div className="flex items-center gap-3 rounded-full border border-[#ece5d8] px-4 py-3">
           <button aria-label="Đính kèm" className="focus-ring text-brand-ink-muted" disabled={sendDisabled} type="button"><Paperclip className="h-4.5 w-4.5" /></button>
           <label className="sr-only" htmlFor="chat-draft">Nhập tin nhắn</label>
@@ -160,7 +164,7 @@ export function ChatWidgetPanel({
             placeholder="Nhập lời nhắn lịch sự, rõ ràng..."
             value={draftMessage}
           />
-          <button aria-label="Gửi tin nhắn" className="focus-ring grid h-10 w-10 place-items-center rounded-full bg-[#a35b26] text-white disabled:opacity-40" disabled={sendDisabled || draftMessage.trim().length === 0} type="button"><SendHorizontal className="h-4.5 w-4.5" /></button>
+          <button aria-label="Gửi tin nhắn" className="focus-ring grid h-10 w-10 place-items-center rounded-full bg-[#a35b26] text-white disabled:opacity-40" disabled={sendDisabled || draftMessage.trim().length === 0} onClick={onSendMessage} type="button"><SendHorizontal className="h-4.5 w-4.5" /></button>
         </div>
       </div>
     </Card>

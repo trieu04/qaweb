@@ -15,9 +15,11 @@ interface ReviewsFeedProps {
   trendingBooks: BookListing[];
   actionsDisabled?: boolean;
   onResetFilters?: () => void;
+  onCreateReview?: () => void;
+  onToggleLike?: (reviewId: string) => void;
 }
 
-export function ReviewsFeed({ items, trendingBooks, actionsDisabled = false, onResetFilters }: ReviewsFeedProps) {
+export function ReviewsFeed({ items, trendingBooks, actionsDisabled = false, onResetFilters, onCreateReview, onToggleLike }: ReviewsFeedProps) {
   const [moderationAction, setModerationAction] = useState<"report" | "block" | null>(null);
 
   if (items.length === 0) {
@@ -39,9 +41,9 @@ export function ReviewsFeed({ items, trendingBooks, actionsDisabled = false, onR
           <p className="mt-2 text-brand-ink-muted">Khám phá những ghi chú chân thật từ cộng đồng trước khi quyết định trao đổi.</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button className="orange-button-shadow rounded-full px-7" disabled={actionsDisabled}>+ Viết đánh giá</Button>
-          <Button disabled={actionsDisabled} onClick={() => setModerationAction("report")} variant="ghost">Báo cáo nội dung</Button>
-          <Button disabled={actionsDisabled} onClick={() => setModerationAction("block")} variant="subtle">Ẩn tác giả</Button>
+          <Button className="orange-button-shadow rounded-full px-7" disabled={actionsDisabled} onClick={onCreateReview}>+ Viết đánh giá</Button>
+          {/* <Button disabled={actionsDisabled} onClick={() => setModerationAction("report")} variant="ghost">Báo cáo nội dung</Button>
+          <Button disabled={actionsDisabled} onClick={() => setModerationAction("block")} variant="subtle">Ẩn tác giả</Button> */}
         </div>
       </div>
       {moderationAction ? (
@@ -55,7 +57,7 @@ export function ReviewsFeed({ items, trendingBooks, actionsDisabled = false, onR
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="grid gap-6">
           {items.map(({ book, review, reviewer }) => (
-            <ReviewCard actionsDisabled={actionsDisabled} book={book} key={review.id} review={review} reviewer={reviewer} />
+            <ReviewCard actionsDisabled={actionsDisabled} book={book} key={review.id} onToggleLike={onToggleLike} review={review} reviewer={reviewer} />
           ))}
         </div>
 

@@ -3,6 +3,11 @@ import { getDatabase } from "../connection.js";
 export type ListingDiscoveryRow = {
   id: string;
   title: string;
+  author: string;
+  genre: string;
+  condition: string;
+  coverImageUrl: string | null;
+  description: string | null;
   ownerId: string;
   ownerAreaLabel: string | null;
   ownerLatitudeApprox: number | null;
@@ -38,12 +43,17 @@ export function listAvailableBookListings(filters: {
 
   const rows = getDatabase()
     .prepare(
-      `SELECT
-         id,
-         title,
-         owner_id,
-         owner_area_label,
-         owner_latitude_approx,
+       `SELECT
+          id,
+          title,
+          author,
+          genre,
+          condition,
+          cover_image_url,
+          description,
+          owner_id,
+          owner_area_label,
+          owner_latitude_approx,
          owner_longitude_approx,
          rating_snapshot,
          availability_status,
@@ -55,6 +65,11 @@ export function listAvailableBookListings(filters: {
     .all(...values) as Array<{
       id: string;
       title: string;
+      author: string;
+      genre: string;
+      condition: string;
+      cover_image_url: string | null;
+      description: string | null;
       owner_id: string;
       owner_area_label: string | null;
       owner_latitude_approx: number | null;
@@ -69,6 +84,11 @@ export function listAvailableBookListings(filters: {
       ({
         id: row.id,
         title: row.title,
+        author: row.author,
+        genre: row.genre,
+        condition: row.condition,
+        coverImageUrl: row.cover_image_url,
+        description: row.description,
         ownerId: row.owner_id,
         ownerAreaLabel: row.owner_area_label,
         ownerLatitudeApprox: row.owner_latitude_approx,
@@ -78,4 +98,94 @@ export function listAvailableBookListings(filters: {
         updatedAt: row.updated_at,
       }) satisfies ListingDiscoveryRow
   );
+}
+
+export function getBookListingById(listingId: string) {
+  const row = getDatabase()
+    .prepare(
+      `SELECT
+         l.id,
+         l.title,
+         l.author,
+         l.genre,
+         l.condition,
+         l.cover_image_url,
+         l.description,
+         l.owner_id,
+         l.owner_area_label,
+         l.owner_latitude_approx,
+         l.owner_longitude_approx,
+         l.rating_snapshot,
+         l.availability_status,
+         l.updated_at,
+         u.display_name,
+         u.avatar_url,
+         u.location_label,
+         u.rating_average,
+         u.rating_count,
+         u.completed_exchange_count,
+         u.trust_badges_json,
+         u.online_status
+       FROM book_listings l
+       JOIN user_profiles u ON u.id = l.owner_id
+       WHERE l.id = ?`
+    )
+    .get(listingId) as
+    | {
+        id: string;
+        title: string;
+        author: string;
+        genre: string;
+        condition: string;
+        cover_image_url: string | null;
+        description: string | null;
+        owner_id: string;
+        owner_area_label: string | null;
+        owner_latitude_approx: number | null;
+        owner_longitude_approx: number | null;
+        rating_snapshot: number;
+        availability_status: string;
+        updated_at: string;
+        display_name: string;
+        avatar_url: string | null;
+        location_label: string | null;
+        rating_average: number;
+        rating_count: number;
+        completed_exchange_count: number;
+        trust_badges_json: string;
+        online_status: string;
+      }
+    | undefined;
+
+  if (!row) {
+    return null;
+  }
+
+  return {
+    id: row.id,
+    title: row.title,
+    author: row.author,
+    genre: row.genre,
+    condition: row.condition,
+    coverImageUrl: row.cover_image_url,
+    description: row.description,
+    ownerId: row.owner_id,
+    ownerAreaLabel: row.owner_area_label,
+    ownerLatitudeApprox: row.owner_latitude_approx,
+    ownerLongitudeApprox: row.owner_longitude_approx,
+    ratingSnapshot: row.rating_snapshot,
+    availabilityStatus: row.availability_status,
+    updatedAt: row.updated_at,
+    owner: {
+      id: row.owner_id,
+      displayName: row.display_name,
+      avatarUrl: row.avatar_url,
+      locationLabel: row.location_label,
+      ratingAverage: row.rating_average,
+      ratingCount: row.rating_count,
+      completedExchangeCount: row.completed_exchange_count,
+      trustBadges: JSON.parse(row.trust_badges_json) as string[],
+      onlineStatus: row.online_status,
+    },
+  };
 }

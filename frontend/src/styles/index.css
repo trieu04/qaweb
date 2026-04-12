@@ -1,6 +1,149 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Gelasio:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-Thin.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-ThinItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-ExtraLight.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-ExtraLightItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-Light.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-LightItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-MediumItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-SemiBoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-ExtraBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-ExtraBoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-Black.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FZ Poppins";
+  src: url("../assets/fonts/FzPoppins/FZ Poppins-BlackItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+}
 
 @theme {
   --color-brand-background: #F1EBE3;
@@ -16,7 +159,7 @@
   --color-status-warning: #b7791f;
   --color-status-danger: #c05656;
   --color-status-info: #476582;
-  --font-sans: "Poppins", "Segoe UI", sans-serif;
+  --font-sans: "FZ Poppins", "Segoe UI", sans-serif;
   --shadow-bookflow-soft: 0 18px 45px rgba(89, 63, 31, 0.08);
   --shadow-bookflow-card: 0 10px 30px rgba(89, 63, 31, 0.12);
 }

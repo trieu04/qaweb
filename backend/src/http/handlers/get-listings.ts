@@ -2,7 +2,7 @@ import type { FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 
 import { parseWithSchema } from "../../lib/validation.js";
-import { getDiscoveryListings } from "../../modules/exchange/listing-discovery-service.js";
+import { getDiscoveryListingDetail, getDiscoveryListings } from "../../modules/exchange/listing-discovery-service.js";
 
 const listingsQuerySchema = z.object({
   query: z.string().optional(),
@@ -42,4 +42,11 @@ export async function getListingsHandler(request: FastifyRequest, reply: Fastify
   const result = getDiscoveryListings(discoveryInput);
 
   return reply.send(result);
+}
+
+export async function getListingDetailHandler(
+  request: FastifyRequest<{ Params: { listingId: string } }>,
+  reply: FastifyReply
+) {
+  return reply.send(getDiscoveryListingDetail(request.params.listingId));
 }
