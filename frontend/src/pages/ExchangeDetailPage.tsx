@@ -1,28 +1,35 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { PageLayout } from "@/components/shared/PageLayout";
+import { RestrictedContentState } from "@/components/shared/RestrictedContentState";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
 import { ExchangeDetailView } from "@/features/exchange/ExchangeDetailView";
-import { createExchangeRequest, getListingDetail, getListings } from "@/lib/api";
+import { ApiError, createExchangeRequest } from "@/lib/api";
+import { getPublicListingDetail, getPublicListings } from "@/lib/api/listings";
 import { routes } from "@/lib/routes";
-import type { BookListing, UserProfile } from "@/lib/types";
+import type { RestrictedListingPayload } from "@/lib/types";
+import type { BookListing, PublicComment, UserProfile } from "@/lib/types";
 
 export function ExchangeDetailPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { listingId } = useParams();
   const [searchParams] = useSearchParams();
   const previewState = searchParams.get("state");
   const [listing, setListing] = useState<BookListing | null>(null);
   const [owner, setOwner] = useState<UserProfile | null>(null);
+  const [comments, setComments] = useState<PublicComment[]>([]);
   const [offeredBooks, setOfferedBooks] = useState<BookListing[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [restrictedPayload, setRestrictedPayload] = useState<RestrictedListingPayload | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const isUnavailableListing = listing?.availabilityStatus !== "available";
+  const isRestrictedPath = location.pathname.endsWith("/restricted");
 
   useEffect(() => {
     let cancelled = false;
@@ -36,19 +43,76 @@ export function ExchangeDetailPage() {
 
       setIsLoading(true);
       setErrorMessage(null);
+      setRestrictedPayload(null);
 
       try {
-        const [detail, allListings] = await Promise.all([getListingDetail(listingId), getListings({})]);
+        const detail = await getPublicListingDetail(listingId);
 
         if (cancelled) {
           return;
         }
 
-        setListing(detail.listing);
+        if ("restricted" in detail && detail.restricted) {
+          setRestrictedPayload(detail);
+          setListing(null);
+          setOwner(null);
+          setComments([]);
+          setOfferedBooks([]);
+
+          if (!isRestrictedPath) {
+            navigate(routes.exchangeRestricted(listingId), { replace: true });
+          }
+
+          return;
+        }
+
+        const allListings = await getPublicListings({});
+
+        if (cancelled) {
+          return;
+        }
+
+        if (isRestrictedPath) {
+          navigate(routes.exchangeDetail(listingId), { replace: true });
+        }
+
+        setListing({
+          id: detail.id,
+          title: detail.title,
+          author: detail.author,
+          genre: detail.genre,
+          condition: detail.condition,
+          coverImageUrl: detail.coverImageUrl ?? "https://placehold.co/640x900?text=Bookflow",
+          description: detail.description ?? "Chưa có mô tả cho đầu sách này.",
+          ownerId: detail.ownerId,
+          ownerAreaLabel: detail.ownerAreaLabel ?? undefined,
+          ratingSnapshot: detail.ratingSnapshot,
+          availabilityStatus: detail.availabilityStatus,
+          visibilityLabel: detail.visibilityLabel,
+        });
         setOwner(detail.owner);
+        setComments(detail.comments ?? []);
         setOfferedBooks(allListings.items.filter((item) => item.ownerId === "user-1" && item.id !== listingId));
       } catch (error) {
         if (cancelled) {
+          return;
+        }
+
+        if (error instanceof ApiError && error.code === "AGE_RESTRICTED") {
+          setRestrictedPayload({
+            restricted: true,
+            reason: error.code,
+            message: error.message,
+          });
+          setListing(null);
+          setOwner(null);
+          setComments([]);
+          setOfferedBooks([]);
+
+          if (!isRestrictedPath) {
+            navigate(routes.exchangeRestricted(listingId), { replace: true });
+          }
+
           return;
         }
 
@@ -65,7 +129,7 @@ export function ExchangeDetailPage() {
     return () => {
       cancelled = true;
     };
-  }, [listingId]);
+  }, [isRestrictedPath, listingId, navigate]);
 
   const canRenderDetail = useMemo(() => Boolean(listing && owner), [listing, owner]);
 
@@ -118,6 +182,21 @@ export function ExchangeDetailPage() {
     );
   }
 
+  if (restrictedPayload) {
+    return (
+      <PageLayout>
+        <div className="exchange-detail-page section-shell py-12 md:py-16">
+          <RestrictedContentState
+            description={restrictedPayload.message}
+            hiddenContentSummary="Bookflow đang ẩn hoàn toàn bìa sách, tiêu đề, mô tả, thông tin người đăng và mọi bình luận công khai của tin này cho tới khi tài khoản đủ điều kiện hiển thị nội dung 18+."
+            onPrimaryAction={() => navigate(routes.exchange)}
+            title="Tin sách này chỉ hiển thị cho thành viên đủ 18 tuổi"
+          />
+        </div>
+      </PageLayout>
+    );
+  }
+
   if (previewState === "empty") {
     return (
       <PageLayout>
@@ -141,6 +220,7 @@ export function ExchangeDetailPage() {
   return (
     <PageLayout>
       <ExchangeDetailView
+        comments={comments}
         isSubmitting={isSubmitting}
         listing={listing as BookListing}
         offeredBooks={offeredBooks}

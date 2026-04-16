@@ -6,18 +6,18 @@ export function seedBookflowFixtureData() {
   const now = new Date().toISOString();
 
   const users = [
-    ["user-1", "Quỳnh Anh", "https://i.pravatar.cc/160?img=32", "Thành phố Hồ Chí Minh", 4.9, 54, 18, '["verified-email","trusted-member"]', "online"],
-    ["user-2", "Clara Thorne", "https://i.pravatar.cc/160?img=12", "Hồ Chí Minh", 4.7, 31, 11, '["verified-email","verified-phone"]', "recently-active"],
-    ["user-3", "Sarah Chen", "https://i.pravatar.cc/160?img=44", "Đà Nẵng", 4.8, 42, 15, '["verified-phone","trusted-member"]', "offline"],
-    ["user-4", "Lucas Gray", "https://i.pravatar.cc/160?img=16", "Hà Nội", 4.6, 26, 9, '["verified-email"]', "recently-active"],
+    ["user-1", "Quỳnh Anh", "https://i.pravatar.cc/160?img=32", "Thành phố Hồ Chí Minh", 4.9, 54, 18, '["verified-email","trusted-member"]', "online", "1996-06-18", "verified", "member"],
+    ["user-2", "Clara Thorne", "https://i.pravatar.cc/160?img=12", "Hồ Chí Minh", 4.7, 31, 11, '["verified-email","verified-phone"]', "recently-active", "1992-08-02", "verified", "moderator"],
+    ["user-3", "Sarah Chen", "https://i.pravatar.cc/160?img=44", "Đà Nẵng", 4.8, 42, 15, '["verified-phone","trusted-member"]', "offline", "2011-03-25", "verified", "member"],
+    ["user-4", "Lucas Gray", "https://i.pravatar.cc/160?img=16", "Hà Nội", 4.6, 26, 9, '["verified-email"]', "recently-active", null, "unverified", "admin"],
   ] as const;
 
-  for (const [id, name, avatarUrl, location, ratingAverage, ratingCount, completedExchangeCount, trustBadgesJson, onlineStatus] of users) {
+  for (const [id, name, avatarUrl, location, ratingAverage, ratingCount, completedExchangeCount, trustBadgesJson, onlineStatus, birthDate, ageVerificationState, role] of users) {
     db.prepare(
       `INSERT INTO user_profiles (
-        id, display_name, avatar_url, location_label, rating_average, rating_count, completed_exchange_count, trust_badges_json, online_status, is_active
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`
-    ).run(id, name, avatarUrl, location, ratingAverage, ratingCount, completedExchangeCount, trustBadgesJson, onlineStatus);
+        id, display_name, avatar_url, location_label, rating_average, rating_count, completed_exchange_count, trust_badges_json, online_status, birth_date, age_verification_state, role, is_active
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`
+    ).run(id, name, avatarUrl, location, ratingAverage, ratingCount, completedExchangeCount, trustBadgesJson, onlineStatus, birthDate, ageVerificationState, role);
   }
 
   const insertListing = db.prepare(
@@ -38,6 +38,43 @@ export function seedBookflowFixtureData() {
   insertListing.run("owned-2", "The Midnight Library", "Matt Haig", "Fiction", "like-new", "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80", "Sách cá nhân đang sẵn sàng để bạn đề xuất trao đổi.", "user-1", "Thành phố Hồ Chí Minh", 10.776, 106.701, 4.4, "available", now);
   insertListing.run("owned-3", "Sapiens", "Yuval Noah Harari", "Non-Fiction", "good", "https://images.unsplash.com/photo-1605732021795-68ea025c3d37?auto=format&fit=crop&w=800&q=80", "Một bản đọc cá nhân phù hợp để trao đổi.", "user-1", "Thành phố Hồ Chí Minh", 10.776, 106.701, 4.5, "available", now);
   insertListing.run("owned-4", "The Shadow of the Wind", "Carlos Ruiz Zafón", "Fiction", "like-new", "https://images.unsplash.com/photo-1511108690759-009324a90311?auto=format&fit=crop&w=800&q=80", "Bản bọc plastic thuộc bộ sưu tập cá nhân của bạn.", "user-1", "Thành phố Hồ Chí Minh", 10.776, 106.701, 4.7, "available", now);
+
+  const listingSafetyProfiles = [
+    ["listing-1", "active", "public", now, now, JSON.stringify([]), null],
+    ["listing-2", "active", "public", now, now, JSON.stringify([]), null],
+    ["listing-3", "active", "public", now, now, JSON.stringify([]), null],
+    ["listing-4", "active", "public", now, now, JSON.stringify([]), null],
+    ["listing-5", "active", "public", now, now, JSON.stringify([]), null],
+    ["listing-6", "active", "restricted_18_plus", now, now, JSON.stringify(["https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=800&q=80"]), now],
+    ["owned-1", "active", "public", now, now, JSON.stringify([]), null],
+    ["owned-2", "active", "public", now, now, JSON.stringify([]), null],
+    ["owned-3", "active", "public", now, now, JSON.stringify([]), null],
+    ["owned-4", "active", "public", now, now, JSON.stringify([]), null],
+  ] as const;
+
+  const updateListingSafetyProfile = db.prepare(
+    `UPDATE book_listings
+     SET posting_status = ?, visibility_label = ?, created_at = ?, published_at = ?, photo_image_urls_json = ?, photo_guidance_shown_at = ?
+     WHERE id = ?`
+  );
+
+  for (const [listingId, postingStatus, visibilityLabel, createdAt, publishedAt, photoImageUrlsJson, photoGuidanceShownAt] of listingSafetyProfiles) {
+    updateListingSafetyProfile.run(postingStatus, visibilityLabel, createdAt, publishedAt, photoImageUrlsJson, photoGuidanceShownAt, listingId);
+  }
+
+  db.prepare(
+    `INSERT INTO age_visibility_policies (
+      id, resource_type, resource_id, restriction_label, policy_version, applied_at
+    ) VALUES (?, ?, ?, ?, ?, ?)`
+  ).run("policy-listing-6", "listing", "listing-6", "restricted_18_plus", "2026-04-14", now);
+
+  const insertSuggestion = db.prepare(
+    `INSERT INTO book_cover_suggestions (
+      id, listing_draft_key, source_title, cover_image_url, subtitle, author, genre, confidence_label, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  insertSuggestion.run("suggestion-seed-1", "draft-owned-1", "Project Hail Mary", "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80", "A Novel", "Andy Weir", "Sci-Fi & Fantasy", "high", now);
+  insertSuggestion.run("suggestion-seed-2", "draft-owned-2", "The Midnight Library", "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80", null, "Matt Haig", "Fiction", "medium", now);
 
   db.prepare(`UPDATE book_listings SET reserved_by_request_id = ? WHERE id = ?`).run("request-2", "listing-2");
 
@@ -102,6 +139,24 @@ export function seedBookflowFixtureData() {
   ] as const) {
     insertReviewLike.run(reviewId, userId, now);
   }
+
+  const insertPublicComment = db.prepare(
+    `INSERT INTO public_comments (
+      id, surface_type, surface_id, listing_id, author_id, body, visibility_status, risk_source, submitted_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+
+  insertPublicComment.run("comment-1", "listing", "listing-1", "listing-1", "user-3", "Cuốn này còn sẵn để trao đổi không?", "published", "none", now, now);
+  insertPublicComment.run("comment-2", "listing", "listing-6", "listing-6", "user-1", "Mình muốn hỏi thêm về tình trạng sách trước khi trao đổi.", "pending_review", "keyword_rule", now, now);
+  insertPublicComment.run("comment-3", "review", "review-1", null, "user-2", "Bình luận này đã được ẩn để kiểm duyệt nội dung công khai.", "hidden", "multiple", now, now);
+
+  const insertModerationDecision = db.prepare(
+    `INSERT INTO moderation_decisions (
+      id, comment_id, moderator_id, decision, reason_code, reason_detail, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)`
+  );
+
+  insertModerationDecision.run("decision-1", "comment-3", "user-4", "hide", "ABUSIVE_LANGUAGE", "Nội dung có dấu hiệu công kích cá nhân.", now);
 }
 
 export function ensureBookflowFixtureData() {

@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { PageLayout } from "@/components/shared/PageLayout";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { ErrorState } from "@/components/ui/ErrorState";
-import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
 import { ExchangeFilters } from "@/features/exchange/ExchangeFilters";
+import { ExchangeListView } from "@/features/exchange/ExchangeListView";
 import { ExchangeToolbar } from "@/features/exchange/ExchangeToolbar";
-import { ExchangeGrid } from "@/features/exchange/ExchangeGrid";
 import { currentUser } from "@/fixtures/users";
-import { getListings, saveDiscoveryLocation } from "@/lib/api";
+import { saveDiscoveryLocation } from "@/lib/api";
+import { getPublicListings } from "@/lib/api/listings";
 import { routes } from "@/lib/routes";
 import type { BookCondition, BookListing } from "@/lib/types";
 
@@ -34,7 +32,7 @@ export function ExchangePage() {
 
       try {
         const [primaryGenre] = selectedGenres;
-        const response = await getListings({
+        const response = await getPublicListings({
           searchQuery,
           genre: selectedGenres.length === 1 ? primaryGenre : undefined,
           condition: selectedCondition,
@@ -162,31 +160,17 @@ export function ExchangePage() {
             selectedCondition={selectedCondition}
             selectedGenres={selectedGenres}
           />
-          <div className="space-y-4">
-            <p className="text-sm text-brand-ink-muted">
-              Hiển thị {filteredListings.length} trên {listings.filter((listing) => listing.availabilityStatus === "available").length.toLocaleString("vi-VN")} sách
-            </p>
-            {previewState === "loading" || isLoading ? (
-              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                <LoadingSkeleton className="min-h-[28rem]" lines={5} />
-                <LoadingSkeleton className="min-h-[28rem]" lines={5} />
-                <LoadingSkeleton className="min-h-[28rem]" lines={5} />
-              </div>
-            ) : null}
-            {previewState === "empty" ? (
-              <EmptyState actionLabel="Xoá bộ lọc" description="Hãy thử mở rộng thể loại, tình trạng hoặc ngôn ngữ để tìm thêm đầu sách phù hợp cho cuộc trao đổi tiếp theo." onAction={resetFilters} title="Chưa có đầu sách phù hợp với bộ lọc hiện tại" />
-            ) : null}
-            {previewState === "error" || errorMessage ? (
-              <ErrorState actionLabel="Mở lại danh sách" description={errorMessage ?? "Không thể tải danh sách trao đổi lúc này. Bạn có thể thử lại hoặc quay lại sau vài phút."} onAction={() => navigate(routes.exchange)} title="Danh sách sách đang tạm gián đoạn" />
-            ) : null}
-            {previewState === "unavailable" ? (
-              <EmptyState actionLabel="Về trang chủ" description="Khu vực trao đổi đang tạm đóng để đồng bộ trạng thái đầu sách. Vui lòng thử lại sau ít phút để xem những đầu sách đang khả dụng." onAction={() => navigate(routes.home)} title="Tính năng trao đổi đang tạm không khả dụng" />
-            ) : null}
-            {!previewState && !isLoading && !errorMessage && filteredListings.length === 0 ? (
-              <EmptyState actionLabel="Xoá bộ lọc" description="Không có đầu sách nào khớp với từ khoá hoặc bộ lọc hiện tại. Hãy mở rộng lựa chọn để xem thêm gợi ý phù hợp." onAction={resetFilters} title="Chưa tìm thấy đầu sách phù hợp" />
-            ) : null}
-            {!previewState && !isLoading && !errorMessage && filteredListings.length > 0 ? <ExchangeGrid items={filteredListings} /> : null}
-          </div>
+          <ExchangeListView
+            adultVisibleCount={filteredListings.filter((listing) => listing.visibilityLabel === "restricted_18_plus").length}
+            availableCount={listings.filter((listing) => listing.availabilityStatus === "available").length}
+            errorMessage={errorMessage}
+            isLoading={isLoading}
+            items={filteredListings}
+            onBrowseExchange={() => navigate(routes.exchange)}
+            onBrowseHome={() => navigate(routes.home)}
+            onResetFilters={resetFilters}
+            previewState={previewState}
+          />
         </section>
       </div>
     </PageLayout>

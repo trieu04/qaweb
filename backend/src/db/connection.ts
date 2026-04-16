@@ -22,13 +22,27 @@ function getDatabasePath() {
 }
 
 function runMigrations(db: DatabaseSync) {
+  db.exec(`CREATE TABLE IF NOT EXISTS schema_migrations (file_name TEXT PRIMARY KEY, applied_at TEXT NOT NULL)`);
+
   const migrationFiles = readdirSync(migrationsDirectory)
     .filter((fileName) => fileName.endsWith(".sql"))
     .sort((left, right) => left.localeCompare(right));
 
+  const appliedMigrations = new Set(
+    (
+      db.prepare(`SELECT file_name FROM schema_migrations ORDER BY file_name ASC`).all() as Array<{ file_name: string }>
+    ).map((row) => row.file_name)
+  );
+
   for (const fileName of migrationFiles) {
+    if (appliedMigrations.has(fileName)) {
+      continue;
+    }
+
     const sql = readFileSync(resolve(migrationsDirectory, fileName), "utf8");
     db.exec(sql);
+    db.prepare(`INSERT INTO schema_migrations (file_name, applied_at) VALUES (?, ?)`)
+      .run(fileName, new Date().toISOString());
   }
 }
 

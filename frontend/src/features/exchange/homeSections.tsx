@@ -52,7 +52,7 @@ export function HowItWorksSection() {
       </div>
       {/* <div className="surface-card bookflow-shadow-hero overflow-hidden rounded-[34px] border-0 p-6 md:p-8"> */}
         <div className="">
-          <div className="relative overflow-hidden rounded-[28px] bg-[#1B1D0E4D] aspect-[2] ">
+          <div className="relative overflow-hidden rounded-[28px] bg-[#1B1D0E4D] aspect-[2]">
             <button
               aria-label="Xem video hướng dẫn trao đổi sách"
               className="absolute left-1/2 top-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#f2e3ce] text-3xl text-brand-primary shadow-lg"

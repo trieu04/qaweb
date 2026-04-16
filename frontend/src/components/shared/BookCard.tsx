@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { MessageSquare, Star } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { routes } from "@/lib/routes";
@@ -11,6 +12,11 @@ export function BookCard({ listing, owner }: { listing: BookListing; owner: User
     <Card className="bookflow-shadow-soft flex h-full flex-col overflow-hidden rounded-[26px] border-0 bg-white shadow-[0_10px_32px_rgba(49,49,49,0.08)]">
       <div className="relative">
         <img alt={listing.title} className="aspect-[0.92] w-full object-cover" src={listing.coverImageUrl} />
+        {listing.visibilityLabel === "restricted_18_plus" ? (
+          <Badge className="absolute left-4 top-4 border-status-warning/25 bg-white/95 text-status-warning" tone="outline">
+            18+
+          </Badge>
+        ) : null}
         <div className="absolute right-4 top-0 flex h-14 w-10 items-center justify-center rounded-b-[18px] bg-brand-primary text-lg text-white shadow-lg">
           <Star className="h-4.5 w-4.5 fill-current" />
         </div>

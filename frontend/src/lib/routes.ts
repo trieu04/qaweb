@@ -2,6 +2,9 @@ export const routes = {
   home: "/",
   exchange: "/exchange",
   exchangeDetail: (listingId: string) => `/exchange/${listingId}`,
+  exchangeRestricted: (listingId: string) => `/exchange/${listingId}/restricted`,
+  myListings: "/my/listings",
+  moderationQueue: "/moderation/queue",
   requests: "/requests",
   reviews: "/reviews"
 } as const;

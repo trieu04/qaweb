@@ -8,6 +8,7 @@ export type ListingDiscoveryRow = {
   condition: string;
   coverImageUrl: string | null;
   description: string | null;
+  visibilityLabel: "public" | "restricted_18_plus";
   ownerId: string;
   ownerAreaLabel: string | null;
   ownerLatitudeApprox: number | null;
@@ -45,12 +46,13 @@ export function listAvailableBookListings(filters: {
     .prepare(
        `SELECT
           id,
-          title,
-          author,
-          genre,
-          condition,
-          cover_image_url,
-          description,
+         title,
+         author,
+         genre,
+         condition,
+         cover_image_url,
+         description,
+         visibility_label,
           owner_id,
           owner_area_label,
           owner_latitude_approx,
@@ -70,6 +72,7 @@ export function listAvailableBookListings(filters: {
       condition: string;
       cover_image_url: string | null;
       description: string | null;
+      visibility_label: "public" | "restricted_18_plus";
       owner_id: string;
       owner_area_label: string | null;
       owner_latitude_approx: number | null;
@@ -89,6 +92,7 @@ export function listAvailableBookListings(filters: {
         condition: row.condition,
         coverImageUrl: row.cover_image_url,
         description: row.description,
+        visibilityLabel: row.visibility_label,
         ownerId: row.owner_id,
         ownerAreaLabel: row.owner_area_label,
         ownerLatitudeApprox: row.owner_latitude_approx,
@@ -111,6 +115,7 @@ export function getBookListingById(listingId: string) {
          l.condition,
          l.cover_image_url,
          l.description,
+         l.visibility_label,
          l.owner_id,
          l.owner_area_label,
          l.owner_latitude_approx,
@@ -139,6 +144,7 @@ export function getBookListingById(listingId: string) {
         condition: string;
         cover_image_url: string | null;
         description: string | null;
+        visibility_label: "public" | "restricted_18_plus";
         owner_id: string;
         owner_area_label: string | null;
         owner_latitude_approx: number | null;
@@ -169,6 +175,7 @@ export function getBookListingById(listingId: string) {
     condition: row.condition,
     coverImageUrl: row.cover_image_url,
     description: row.description,
+    visibilityLabel: row.visibility_label,
     ownerId: row.owner_id,
     ownerAreaLabel: row.owner_area_label,
     ownerLatitudeApprox: row.owner_latitude_approx,

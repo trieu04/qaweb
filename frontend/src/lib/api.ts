@@ -3,7 +3,7 @@ import type { BookCondition, BookListing, ChatMessage, ChatThread, ExchangeReque
 
 const API_PREFIX = "/api";
 
-type RequestOptions = {
+export type RequestOptions = {
   method?: "GET" | "POST";
   body?: unknown;
   idempotencyKey?: string;
@@ -31,7 +31,7 @@ export class ApiError extends Error {
   }
 }
 
-function buildHeaders(options: RequestOptions) {
+export function buildHeaders(options: RequestOptions) {
   const headers = new Headers({
     Accept: "application/json",
     "x-actor-id": currentUser.id,
@@ -48,7 +48,7 @@ function buildHeaders(options: RequestOptions) {
   return headers;
 }
 
-async function requestJson<T>(path: string, options: RequestOptions = {}): Promise<T> {
+export async function requestJson<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const response = await fetch(`${API_PREFIX}${path}`, {
     method: options.method ?? "GET",
     headers: buildHeaders(options),
@@ -70,7 +70,7 @@ async function requestJson<T>(path: string, options: RequestOptions = {}): Promi
   return payload as T;
 }
 
-function createIdempotencyKey(prefix: string) {
+export function createIdempotencyKey(prefix: string) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 

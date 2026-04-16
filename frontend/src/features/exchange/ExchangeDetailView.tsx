@@ -1,11 +1,18 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, MapPin, ShieldCheck } from "lucide-react";
+import { CommentStatusNotice } from "@/components/shared/CommentStatusNotice";
+import { PublicCommentForm } from "@/components/shared/PublicCommentForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { TrustCard } from "@/components/shared/TrustCard";
+import { AdultContentWarning } from "@/features/listings/AdultContentWarning";
+import { currentUser } from "@/fixtures/users";
+import { mergeSurfaceComments, subscribeToStoredPublicComments } from "@/lib/publicCommentSession";
 import { routes } from "@/lib/routes";
-import type { BookListing, UserProfile } from "@/lib/types";
+import type { BookListing, PublicComment, UserProfile } from "@/lib/types";
+import { formatDateLabel } from "@/lib/utils";
 
 const conditionLabelMap: Record<BookListing["condition"], string> = {
   new: "Mới",
@@ -15,6 +22,7 @@ const conditionLabelMap: Record<BookListing["condition"], string> = {
 };
 
 interface ExchangeDetailViewProps {
+  comments?: PublicComment[];
   listing: BookListing;
   owner: UserProfile;
   offeredBooks: BookListing[];
@@ -24,14 +32,34 @@ interface ExchangeDetailViewProps {
   submitSuccess?: string | null;
 }
 
-export function ExchangeDetailView({ listing, owner, offeredBooks, onSubmitRequest, isSubmitting = false, submitError, submitSuccess }: ExchangeDetailViewProps) {
+function isVisibleComment(comment: PublicComment) {
+  return comment.visibilityStatus === "published" || comment.visibilityStatus === "restored";
+}
+
+export function ExchangeDetailView({ comments = [], listing, owner, offeredBooks, onSubmitRequest, isSubmitting = false, submitError, submitSuccess }: ExchangeDetailViewProps) {
   const navigate = useNavigate();
   const conditionLabel = conditionLabelMap[listing.condition];
   const [selectedBookId, setSelectedBookId] = useState<string | null>(offeredBooks[0]?.id ?? null);
   const [locationLabel, setLocationLabel] = useState("Thư viện Tổng hợp Quận 1");
   const [message, setMessage] = useState("Xin chào, mình rất muốn đổi cuốn này và có thể chủ động thời gian vào cuối tuần.");
+  const [surfaceComments, setSurfaceComments] = useState<PublicComment[]>(() => mergeSurfaceComments(comments, "listing", listing.id));
 
   const selectedBook = useMemo(() => offeredBooks.find((book) => book.id === selectedBookId) ?? null, [offeredBooks, selectedBookId]);
+  const publishedComments = useMemo(() => surfaceComments.filter(isVisibleComment), [surfaceComments]);
+  const statusComments = useMemo(
+    () => surfaceComments.filter((comment) => !isVisibleComment(comment) && comment.authorId === currentUser.id),
+    [surfaceComments]
+  );
+
+  useEffect(() => {
+    setSurfaceComments(mergeSurfaceComments(comments, "listing", listing.id));
+  }, [comments, listing.id]);
+
+  useEffect(() => {
+    return subscribeToStoredPublicComments(() => {
+      setSurfaceComments(mergeSurfaceComments(comments, "listing", listing.id));
+    });
+  }, [comments, listing.id]);
 
   async function handleSubmit() {
     if (!selectedBook) {
@@ -62,6 +90,12 @@ export function ExchangeDetailView({ listing, owner, offeredBooks, onSubmitReque
       >
         <ChevronLeft /> Quay lại
       </button>
+
+      {listing.visibilityLabel === "restricted_18_plus" ? (
+        <AdultContentWarning
+          description="Tin sách này có gắn nhãn 18+. Vì tài khoản của bạn đủ điều kiện hiển thị, Bookflow vẫn cho phép xem bìa, mô tả, thông tin người đăng và bình luận công khai đi kèm trong cùng một bối cảnh an toàn."
+        />
+      ) : null}
 
       <section className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
         <div className="relative overflow-hidden rounded-[34px] bg-white shadow-[0_16px_44px_rgba(49,49,49,0.08)]">
@@ -137,6 +171,57 @@ export function ExchangeDetailView({ listing, owner, offeredBooks, onSubmitReque
             {isSubmitting ? "Đang gửi yêu cầu..." : `Gửi yêu cầu với ${selectedBook?.title ?? "sách đã chọn"}`}
           </Button>
         </div>
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-[0.94fr_1.06fr]">
+        <PublicCommentForm
+          guidanceMode="always"
+          placeholder="Ví dụ: mình muốn hỏi thêm về tình trạng sách hoặc cách xác nhận điểm hẹn công cộng, nhưng không đăng thông tin riêng tư."
+          submitLabel="Gửi bình luận cho trang sách này"
+          surfaceId={listing.id}
+          surfaceLabel={`Trao đổi quanh ${listing.title}`}
+          surfaceType="listing"
+          title="Bình luận công khai quanh cuốn sách"
+        />
+
+        <Card className="flex flex-col gap-5 p-6 md:p-7">
+          <div className="space-y-2">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-primary">Hiển thị công khai & trạng thái của bạn</p>
+            <h2 className="text-2xl font-semibold text-brand-secondary">Theo dõi bình luận trên trang chi tiết</h2>
+            <p className="text-sm leading-7 text-brand-ink-muted">
+              Bình luận an toàn sẽ hiển thị ngay ở đây. Nếu nội dung bị giữ lại để rà soát, bạn vẫn thấy trạng thái rõ ràng thay vì gặp một lỗi mơ hồ.
+            </p>
+          </div>
+
+          {statusComments.length > 0 ? (
+            <div className="grid gap-3">
+              {statusComments.map((comment) => (
+                <CommentStatusNotice key={comment.id} message={comment.message} status={comment.visibilityStatus} title={`Bình luận gần đây của bạn · ${comment.body}`} updatedAt={comment.updatedAt} />
+              ))}
+            </div>
+          ) : null}
+
+          {publishedComments.length > 0 ? (
+            <div className="grid gap-4">
+              {publishedComments.map((comment) => (
+                <div className="rounded-[24px] border border-brand-border bg-white px-5 py-5" key={comment.id}>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-semibold text-brand-ink">{comment.author?.displayName ?? "Thành viên Bookflow"}</p>
+                      <p className="text-sm text-brand-ink-muted">{comment.author?.locationLabel ?? "Cộng đồng Bookflow"}</p>
+                    </div>
+                    <span className="text-sm text-brand-ink-muted">{formatDateLabel(comment.updatedAt)}</span>
+                  </div>
+                  <p className="mt-3 text-sm leading-7 text-brand-ink-muted">{comment.body}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-[24px] bg-brand-cream/45 px-5 py-5 text-sm leading-7 text-brand-ink-muted">
+              Chưa có bình luận công khai nào đang hiển thị cho trang sách này. Bạn có thể bắt đầu bằng một câu hỏi ngắn, lịch sự và giữ mọi chi tiết handoff nhạy cảm ở mức tối thiểu.
+            </div>
+          )}
+        </Card>
       </section>
     </div>
   );
